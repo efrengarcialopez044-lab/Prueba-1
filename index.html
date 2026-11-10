@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JustFlip · Tus amigos te retan. Tú haces flip.</title>
+  <meta name="description" content="Cada día, un amigo del grupo pone el reto. Tienes dos minutos para hacer tu foto, sin filtros, y darle la vuelta a las de los demás. Llega en Navidad a iOS y Android.">
+  <meta name="theme-color" content="#0E0E0F">
+
+  <!-- Vista previa al compartir. Si cambia el dominio, cámbialo en estas líneas. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="JustFlip">
+  <meta property="og:title" content="JustFlip · Tus amigos te retan. Tú haces flip.">
+  <meta property="og:description" content="Cada día, un amigo del grupo pone el reto. Tienes dos minutos para hacer tu foto, sin filtros, y darle la vuelta a las de los demás.">
+  <meta property="og:url" content="https://justflip-five.vercel.app/">
+  <meta property="og:image" content="https://justflip-five.vercel.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JustFlip. Tus amigos te retan. Tú haces flip.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JustFlip · Tus amigos te retan. Tú haces flip.">
+  <meta name="twitter:description" content="Cada día, un amigo del grupo pone el reto. Tienes dos minutos para hacer tu foto, sin filtros, y darle la vuelta a las de los demás.">
+  <meta name="twitter:image" content="https://justflip-five.vercel.app/assets/og-image.png">
+  <link rel="canonical" href="https://justflip-five.vercel.app/">
+
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geist.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- Las «fotos» de la demo: ilustraciones propias, reutilizadas por toda la página -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-red" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#F0483A"/><stop offset=".62" stop-color="#DD3327"/><stop offset="1" stop-color="#B3241B"/>
+      </linearGradient>
+      <linearGradient id="g-wood" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#C79A6B"/><stop offset="1" stop-color="#9C6F45"/>
+      </linearGradient>
+      <linearGradient id="g-dusk" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#232652"/><stop offset=".55" stop-color="#A9577E"/><stop offset="1" stop-color="#F3A66D"/>
+      </linearGradient>
+      <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#5FAEEA"/><stop offset="1" stop-color="#CDE8F6"/>
+      </linearGradient>
+      <radialGradient id="g-glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FF5A45" stop-opacity=".95"/><stop offset=".35" stop-color="#FF3B30" stop-opacity=".45"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Tú: la taza roja del escritorio -->
+    <symbol id="ph-taza" viewBox="0 0 300 400">
+      <rect width="300" height="400" fill="#CBC1B2"/>
+      <path d="M120 0h180v186L196 204z" fill="#E6DDCC" opacity=".75"/>
+      <path d="M0 236 300 206v194H0z" fill="url(#g-wood)"/>
+      <path d="M0 236 300 206v9L0 246z" fill="#DDB487" opacity=".7"/>
+      <g transform="rotate(-6 40 300)">
+        <rect x="-60" y="246" width="160" height="112" rx="8" fill="#26282E"/>
+        <rect x="-52" y="254" width="144" height="74" rx="4" fill="#3A3D46"/>
+        <path d="M-44 266h128M-44 280h128M-44 294h128M-44 308h128" stroke="#23252B" stroke-width="5"/>
+        <rect x="-4" y="334" width="56" height="16" rx="3" fill="#30333B"/>
+      </g>
+      <g transform="rotate(9 240 350)">
+        <rect x="186" y="318" width="150" height="110" rx="4" fill="#F5F1E6"/>
+        <path d="M200 340h110M200 356h110M200 372h84" stroke="#C9C2B1" stroke-width="3"/>
+        <rect x="178" y="320" width="14" height="4" rx="2" fill="#30333B"/>
+      </g>
+      <ellipse cx="180" cy="300" rx="74" ry="14" fill="#3A2412" opacity=".32"/>
+      <path d="M226 190h12a30 30 0 0 1 0 68h-12" fill="none" stroke="#BF2A20" stroke-width="15" stroke-linecap="round"/>
+      <path d="M114 168h112v100a30 30 0 0 1-30 30h-52a30 30 0 0 1-30-30z" fill="url(#g-red)"/>
+      <ellipse cx="170" cy="168" rx="56" ry="13" fill="#F65B4C"/>
+      <ellipse cx="170" cy="170" rx="47" ry="9" fill="#3A2216"/>
+      <ellipse cx="160" cy="169" rx="20" ry="3" fill="#6B4630" opacity=".8"/>
+      <rect x="127" y="188" width="9" height="78" rx="4.5" fill="#fff" opacity=".3"/>
+      <path d="M156 146c-12-16 12-26 0-44M184 142c-10-14 10-22 0-38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    </symbol>
+
+    <!-- Lucía: el extintor de la biblio -->
+    <symbol id="ph-extintor" viewBox="0 0 300 400">
+      <rect width="300" height="400" fill="#DEDACD"/>
+      <path d="M96 0h204v400H96z" fill="#E7E3D7"/>
+      <rect y="336" width="300" height="64" fill="#8F8674"/>
+      <rect y="326" width="300" height="12" fill="#C4BEAE"/>
+      <rect x="-8" y="18" width="112" height="310" fill="#5E4530"/>
+      <path d="M-8 98h112M-8 178h112M-8 258h112" stroke="#7A5B40" stroke-width="8"/>
+      <g>
+        <rect x="2" y="30" width="16" height="64" fill="#3F6E8C"/><rect x="20" y="40" width="12" height="54" fill="#E8DFC8"/><rect x="34" y="26" width="20" height="68" fill="#C99A2E"/><rect x="56" y="36" width="14" height="58" fill="#7C3A45"/><rect x="72" y="44" width="22" height="50" fill="#2F4A3C"/>
+        <rect x="4" y="112" width="22" height="62" fill="#D9D2BF"/><rect x="28" y="106" width="14" height="68" fill="#2F4A3C"/><rect x="44" y="118" width="18" height="56" fill="#3F6E8C"/><rect x="66" y="110" width="12" height="64" fill="#C99A2E"/><rect x="80" y="122" width="16" height="52" fill="#E8DFC8"/>
+        <rect x="2" y="192" width="14" height="62" fill="#7C3A45"/><rect x="18" y="186" width="24" height="68" fill="#E8DFC8"/><rect x="44" y="198" width="14" height="56" fill="#C99A2E"/><rect x="60" y="190" width="18" height="64" fill="#3F6E8C"/><rect x="80" y="204" width="14" height="50" fill="#D9D2BF"/>
+        <rect x="6" y="272" width="20" height="54" fill="#2F4A3C"/><rect x="28" y="268" width="14" height="58" fill="#C99A2E"/><rect x="46" y="278" width="26" height="48" fill="#D9D2BF"/><rect x="76" y="266" width="16" height="60" fill="#7C3A45"/>
+      </g>
+      <rect x="170" y="46" width="52" height="52" rx="5" fill="#D8362A"/>
+      <path d="M190 62h12v6h4v18h-20V68h4z" fill="#fff"/><path d="M190 62c-6 0-8 4-8 9" fill="none" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="200" cy="330" rx="56" ry="8" fill="#000" opacity=".16"/>
+      <rect x="150" y="168" width="100" height="10" rx="4" fill="#9A9A96"/>
+      <path d="M178 134c-40 8-48 46-40 108" fill="none" stroke="#1D1D20" stroke-width="10" stroke-linecap="round"/>
+      <rect x="186" y="118" width="28" height="34" fill="#2B2B2F"/>
+      <path d="M178 114h46l22-14" fill="none" stroke="#1D1D20" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="158" y="144" width="84" height="184" rx="34" fill="url(#g-red)"/>
+      <rect x="158" y="300" width="84" height="12" fill="#A01F17" opacity=".55"/>
+      <circle cx="200" cy="134" r="9" fill="#EFEFEA" stroke="#2B2B2F" stroke-width="3"/>
+      <rect x="176" y="196" width="50" height="66" rx="5" fill="#F5F0E4"/>
+      <path d="M184 210h34M184 222h34M184 234h22" stroke="#B9B2A0" stroke-width="4"/>
+      <rect x="184" y="244" width="14" height="10" fill="#D8362A"/>
+      <rect x="168" y="168" width="8" height="132" rx="4" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <!-- Pablo: el semáforo desde el bus -->
+    <symbol id="ph-semaforo" viewBox="0 0 300 400">
+      <rect width="300" height="400" fill="url(#g-dusk)"/>
+      <path d="M0 262h44v-40h40v60h30v-92h52v70h36v-40h46v54h52v126H0z" fill="#1B1C3A"/>
+      <g fill="#FFD27A" opacity=".9">
+        <rect x="52" y="234" width="8" height="10"/><rect x="66" y="252" width="8" height="10"/><rect x="124" y="204" width="8" height="10"/><rect x="142" y="226" width="8" height="10"/><rect x="124" y="250" width="8" height="10"/><rect x="258" y="270" width="8" height="10"/><rect x="18" y="282" width="8" height="10"/><rect x="216" y="236" width="8" height="10"/>
+      </g>
+      <rect x="194" y="150" width="12" height="250" fill="#0D0E14"/>
+      <rect x="160" y="38" width="80" height="166" rx="18" fill="#0D0E14"/>
+      <rect x="166" y="44" width="68" height="154" rx="14" fill="#1A1B24"/>
+      <circle cx="200" cy="78" r="50" fill="url(#g-glow)"/>
+      <circle cx="200" cy="78" r="21" fill="#FF4A3A"/>
+      <circle cx="193" cy="71" r="6" fill="#FFB3A8" opacity=".8"/>
+      <circle cx="200" cy="122" r="21" fill="#3A3220"/>
+      <circle cx="200" cy="166" r="21" fill="#1C3526"/>
+      <path d="M0 0h34l-12 400H0z" fill="#08080B"/>
+      <path d="M0 352c80-10 220-10 300 0v48H0z" fill="#08080B"/>
+      <path d="M40 330c60-8 200-8 260 0" fill="none" stroke="#2A2B33" stroke-width="5"/>
+      <path d="M96 0 40 400M150 0l-40 400" stroke="#fff" stroke-width="22" opacity=".06"/>
+      <g fill="#fff" opacity=".5">
+        <circle cx="72" cy="96" r="3"/><circle cx="118" cy="162" r="2.4"/><circle cx="264" cy="118" r="3"/><circle cx="92" cy="232" r="2.4"/><circle cx="258" cy="212" r="2"/><circle cx="134" cy="60" r="2"/>
+      </g>
+    </symbol>
+
+    <!-- Inés: la puerta roja -->
+    <symbol id="ph-puerta" viewBox="0 0 300 400">
+      <rect width="300" height="400" fill="#EADFC6"/>
+      <rect y="300" width="300" height="74" fill="#D2C4A4"/>
+      <rect y="372" width="300" height="28" fill="#9B968B"/>
+      <path d="M0 0h300L170 400H0z" fill="#fff" opacity=".1"/>
+      <g transform="rotate(-2 150 220)">
+        <rect x="74" y="56" width="152" height="318" fill="#F7F2E5"/>
+        <rect x="84" y="66" width="132" height="308" fill="url(#g-red)"/>
+        <g fill="none" stroke="#A8221A" stroke-width="5" opacity=".75">
+          <rect x="98" y="82" width="46" height="96"/><rect x="156" y="82" width="46" height="96"/><rect x="98" y="238" width="46" height="118"/><rect x="156" y="238" width="46" height="118"/>
+        </g>
+        <rect x="128" y="198" width="44" height="12" rx="3" fill="#C9A44A"/>
+        <rect x="134" y="202" width="32" height="4" rx="2" fill="#6E5722"/>
+        <circle cx="202" cy="216" r="8" fill="#D8B45A"/><circle cx="200" cy="214" r="3" fill="#F4E3A6"/>
+        <rect x="60" y="372" width="180" height="16" fill="#BDB5A3"/>
+        <rect x="236" y="120" width="26" height="22" rx="3" fill="#2D2F36"/>
+        <text x="249" y="137" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-weight="700" font-size="15" fill="#F4F1E8">13</text>
+      </g>
+      <path d="M22 318h44l-6 54H28z" fill="#B5623C"/>
+      <rect x="18" y="310" width="52" height="12" rx="3" fill="#C97347"/>
+      <g fill="#3F7A4C">
+        <ellipse cx="44" cy="280" rx="12" ry="34" transform="rotate(-18 44 280)"/><ellipse cx="30" cy="290" rx="10" ry="28" transform="rotate(-40 30 290)"/><ellipse cx="58" cy="286" rx="10" ry="30" transform="rotate(22 58 286)"/>
+      </g>
+      <ellipse cx="44" cy="262" rx="8" ry="24" fill="#56985F" transform="rotate(4 44 262)"/>
+    </symbol>
+
+    <!-- Marco: la señal de stop -->
+    <symbol id="ph-stop" viewBox="0 0 300 400">
+      <rect width="300" height="400" fill="url(#g-sky)"/>
+      <g fill="#fff" opacity=".85">
+        <ellipse cx="238" cy="298" rx="52" ry="15"/><ellipse cx="268" cy="286" rx="34" ry="15"/><ellipse cx="42" cy="252" rx="46" ry="12"/>
+      </g>
+      <path d="M0 356 66 322l54 30 60-34 120 46v80H0z" fill="#C8674A"/>
+      <path d="M0 370 66 336l54 30 60-34 120 46v22H0z" fill="#A9523A"/>
+      <g fill="#2E6B45">
+        <circle cx="12" cy="24" r="52"/><circle cx="66" cy="4" r="38"/><circle cx="-6" cy="84" r="34"/>
+      </g>
+      <g fill="#3F8A58"><circle cx="34" cy="40" r="26"/><circle cx="78" cy="14" r="16"/></g>
+      <g transform="rotate(-5 160 170)">
+        <rect x="152" y="230" width="16" height="190" fill="#8E969C"/>
+        <rect x="152" y="230" width="5" height="190" fill="#B5BCC1"/>
+        <path d="M198.300 70 250 121.700V194.300L198.300 246H125.700L74 194.300V121.700L125.700 70z" transform="translate(-2 0)" fill="#F7F5EE"/>
+        <path d="M193.300 82 236 124.700V191.300L193.300 234H126.700L84 191.300V124.700L126.700 82z" transform="translate(0 0)" fill="#DC3327"/>
+        <text x="160" y="180" text-anchor="middle" font-family="Geist, Arial, sans-serif" font-weight="800" font-size="56" letter-spacing="1" fill="#F7F5EE">STOP</text>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav__in">
+      <a class="logo" href="#" aria-label="JustFlip, inicio">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="22" width="40" height="54" rx="7" fill="#C6F432" transform="rotate(14 50 50)"/><rect x="30" y="23" width="40" height="54" rx="7" fill="#fff" transform="rotate(-9 50 50)"/></svg>
+        <span class="logo__word"><span>just</span><b>flip</b></span>
+      </a>
+      <nav class="nav__links" id="menu" aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#por-que">Por qué JustFlip</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div class="nav__end">
+        <a class="btn btn--lime btn--sm" href="#pronto" data-share>Reta a tu grupo</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1 · Hero: la demo se juega -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="pill"><span class="pill__dot"></span>Llega en Navidad · iOS y Android</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Tus amigos</span></span>
+            <span class="line"><span>te retan.</span></span>
+            <span class="line lime"><span>Tú haces flip.</span></span>
+          </h1>
+          <p class="hero__sub">Una foto real al día, decidida por tus amigos. Dos minutos, sin filtros, y sus fotos boca abajo hasta que subas la tuya.</p>
+          <div class="hero__cta">
+            <a class="btn btn--lime" href="#pronto" data-share>Reta a tu grupo</a>
+            <a class="btn btn--ghost" href="#como-funciona">Ver cómo funciona
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <ul class="hero__facts">
+            <li>Gratis</li>
+            <li>Para mayores de 16</li>
+            <li>Sin likes ni seguidores públicos</li>
+          </ul>
+        </div>
+
+        <!-- Demo: haz la foto y las de tus amigos se dan la vuelta -->
+        <div class="board" id="demo" data-state="idle" aria-label="Demostración de JustFlip">
+          <div class="board__glow" aria-hidden="true"></div>
+
+          <div class="notif">
+            <svg class="notif__icon" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#0E0E0F"/><rect x="30" y="22" width="40" height="54" rx="7" fill="#C6F432" transform="rotate(14 50 50)"/><rect x="30" y="23" width="40" height="54" rx="7" fill="#fff" transform="rotate(-9 50 50)"/></svg>
+            <div class="notif__text">
+              <p class="notif__title">¡Es hora de tu flip!</p>
+              <p class="notif__body">Reto de Marco: <b>algo rojo</b></p>
+            </div>
+            <div class="timer" aria-hidden="true">
+              <span class="timer__num" data-timer>2:00</span>
+              <span class="timer__bar"><i data-timer-bar></i></span>
+            </div>
+          </div>
+
+          <div class="table">
+            <div class="print print--me" style="--rot:-4deg">
+              <div class="print__card">
+                <button class="print__face print__back cam" type="button" id="shutter" aria-describedby="demo-hint">
+                  <span class="cam__corners" aria-hidden="true"></span>
+                  <span class="cam__label">Tu foto</span>
+                  <span class="cam__shutter" aria-hidden="true"></span>
+                  <span class="cam__cta">Haz tu foto</span>
+                </button>
+                <div class="print__face print__front">
+                  <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tu foto: una taza roja en el escritorio"><use href="#ph-taza"/></svg>
+                  <span class="stamp">18:48</span>
+                </div>
+              </div>
+              <span class="print__who">Tú</span>
+            </div>
+
+            <div class="print" style="--rot:3deg;--i:1">
+              <div class="print__card">
+                <div class="print__face print__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/></svg></div>
+                <div class="print__face print__front">
+                  <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto de Marco: una señal de stop"><use href="#ph-stop"/></svg>
+                  <span class="stamp">18:47</span>
+                </div>
+              </div>
+              <span class="print__who">Marco</span>
+            </div>
+
+            <div class="print" style="--rot:-2deg;--i:2">
+              <div class="print__card">
+                <div class="print__face print__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/></svg></div>
+                <div class="print__face print__front">
+                  <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto de Lucía: un extintor en la biblioteca"><use href="#ph-extintor"/></svg>
+                  <span class="stamp">18:48</span>
+                </div>
+              </div>
+              <span class="print__who">Lucía</span>
+            </div>
+
+            <div class="print" style="--rot:-3deg;--i:3">
+              <div class="print__card">
+                <div class="print__face print__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/></svg></div>
+                <div class="print__face print__front">
+                  <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto de Pablo: un semáforo en rojo desde el bus"><use href="#ph-semaforo"/></svg>
+                  <span class="stamp">18:49</span>
+                </div>
+              </div>
+              <span class="print__who">Pablo</span>
+            </div>
+
+            <div class="print" style="--rot:2.5deg;--i:4">
+              <div class="print__card">
+                <div class="print__face print__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/></svg></div>
+                <div class="print__face print__front">
+                  <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto de Inés: una puerta roja"><use href="#ph-puerta"/></svg>
+                  <span class="stamp">18:48</span>
+                </div>
+              </div>
+              <span class="print__who">Inés</span>
+            </div>
+          </div>
+
+          <div class="daychat">
+            <div class="daychat__locked">
+              <span class="daychat__lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/></svg></span>
+              <p><b>Chat de hoy</b><span id="demo-hint">Haz el reto para darles la vuelta y entrar</span></p>
+            </div>
+            <div class="daychat__open">
+              <p class="daychat__head">
+                <span class="dot" aria-hidden="true"></span><b>Chat de hoy · abierto</b>
+                <span class="streakchip">Racha <b data-streak>12</b> días 🔥</span>
+              </p>
+              <p class="bubble"><b>Pablo</b> Lucía, ¿eso es un extintor? 😂</p>
+              <p class="bubble"><b>Lucía</b> Lo único rojo de la biblio</p>
+              <p class="bubble bubble--me">Mi taza gana, lo siento</p>
+              <button class="replay" type="button" id="replay">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Repetir
+              </button>
+            </div>
+          </div>
+          <p class="sr-only" role="status" id="demo-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Cómo funciona: un día en JustFlip -->
+    <section class="day" id="como-funciona" aria-labelledby="como-title">
+      <div class="wrap">
+        <header class="head">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="title" id="como-title" data-reveal>Un día<br>en JustFlip.</h2>
+          <p class="lead" data-reveal>Cuatro momentos. Cada día.</p>
+        </header>
+
+        <div class="moments" data-active="0">
+          <article class="moment" data-moment="0">
+            <div class="moment__text">
+              <p class="moment__time"><b>18:47</b> A una hora sorpresa</p>
+              <h3>Hoy reta tu&nbsp;amigo.</h3>
+              <p>Cada día la app elige a alguien del grupo como retador. Puede escribir el reto o tirar de la lista de ideas: «tu cara de lunes», «algo rojo», «tu vista ahora mismo»…</p>
+            </div>
+            <div class="moment__phone" aria-hidden="true">
+              <div class="phone">
+                <div class="phone__screen">
+                  <div class="scr scr--lock">
+                    <div class="scr__status"><span>18:47</span><i></i><span class="scr__sig"></span></div>
+                    <p class="lock__date" data-today>martes, 10 de noviembre</p>
+                    <p class="lock__time">18:47</p>
+                    <div class="lock__notif">
+                      <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0E0E0F"/><rect x="30" y="22" width="40" height="54" rx="7" fill="#C6F432" transform="rotate(14 50 50)"/><rect x="30" y="23" width="40" height="54" rx="7" fill="#fff" transform="rotate(-9 50 50)"/></svg>
+                      <div>
+                        <p class="lock__app"><b>JustFlip</b><span>ahora</span></p>
+                        <p class="lock__t">¡Es hora de tu flip!</p>
+                        <p class="lock__b">Reto de Marco: algo rojo. Tienes 2 minutos.</p>
+                      </div>
+                    </div>
+                    <span class="scr__home"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="moment" data-moment="1">
+            <div class="moment__text">
+              <p class="moment__time"><b>18:48</b> Dos minutos</p>
+              <h3>Dos minutos. Tal&nbsp;cual.</h3>
+              <p>Te llega el aviso y a por ello: sin filtros, sin galería, sin repetir. ¿No llegas? Súbela más tarde: entra igual, marcada como «tarde».</p>
+            </div>
+            <div class="moment__phone" aria-hidden="true">
+              <div class="phone">
+                <div class="phone__screen">
+                  <div class="scr scr--cam">
+                    <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-taza"/></svg>
+                    <div class="scr__status"><span>18:48</span><i></i><span class="scr__sig"></span></div>
+                    <p class="camui__timer">1:12</p>
+                    <p class="camui__reto">Reto de Marco: <b>algo rojo</b></p>
+                    <span class="camui__frame"></span>
+                    <div class="camui__bar">
+                      <p>Sin filtros · Sin galería</p>
+                      <span class="camui__shutter"></span>
+                    </div>
+                    <span class="scr__home"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="moment" data-moment="2">
+            <div class="moment__text">
+              <p class="moment__time"><b>18:49</b> El flip</p>
+              <h3>Haz tu foto y dales la&nbsp;vuelta.</h3>
+              <p>Las fotos de tus amigos están boca abajo, como cartas, hasta que subes la tuya. Entonces se giran y se abre el chat del día.</p>
+            </div>
+            <div class="moment__phone" aria-hidden="true">
+              <div class="phone">
+                <div class="phone__screen">
+                  <div class="scr scr--feed">
+                    <div class="scr__status"><span>18:49</span><i></i><span class="scr__sig"></span></div>
+                    <p class="feed__kicker">Hoy · reto de Marco</p>
+                    <p class="feed__title">algo rojo</p>
+                    <div class="feed__grid">
+                      <div class="print" style="--i:0"><div class="print__card"><div class="print__face print__back"></div><div class="print__face print__front"><svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-stop"/></svg></div></div><span class="print__who">Marco</span></div>
+                      <div class="print" style="--i:1"><div class="print__card"><div class="print__face print__back"></div><div class="print__face print__front"><svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-extintor"/></svg></div></div><span class="print__who">Lucía</span></div>
+                      <div class="print" style="--i:2"><div class="print__card"><div class="print__face print__back"></div><div class="print__face print__front"><svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-semaforo"/></svg></div></div><span class="print__who">Pablo</span></div>
+                      <div class="print" style="--i:3"><div class="print__card"><div class="print__face print__back"></div><div class="print__face print__front"><svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-puerta"/></svg></div></div><span class="print__who">Inés</span></div>
+                    </div>
+                    <div class="feed__chat">
+                      <p class="feed__open"><span class="dot"></span>Chat de hoy · abierto</p>
+                      <p class="bubble"><b>Pablo</b> Yo en el bus otra vez</p>
+                      <p class="bubble bubble--me">Mi taza gana, lo siento</p>
+                    </div>
+                    <span class="scr__home"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="moment" data-moment="3">
+            <div class="moment__text">
+              <p class="moment__time"><b>00:00</b> Medianoche</p>
+              <h3>A medianoche, se&nbsp;guarda.</h3>
+              <p>En el diario del grupo y en tu calendario. Y si todos habéis hecho flip, sube la racha.</p>
+            </div>
+            <div class="moment__phone" aria-hidden="true">
+              <div class="phone">
+                <div class="phone__screen">
+                  <div class="scr scr--diary">
+                    <div class="scr__status"><span>00:00</span><i></i><span class="scr__sig"></span></div>
+                    <p class="feed__kicker">Los de siempre</p>
+                    <p class="feed__title">El diario</p>
+                    <div class="diary" data-diary>
+                      <span class="d d--a"><b>27</b></span><span class="d d--b"><b>28</b></span><span class="d d--c"><b>29</b></span><span class="d d--d"><b>30</b></span><span class="d d--e"><b>31</b></span>
+                      <span class="d d--c"><b>1</b></span><span class="d d--e"><b>2</b></span><span class="d d--a"><b>3</b></span><span class="d d--f"><b>4</b></span><span class="d d--b"><b>5</b></span>
+                      <span class="d d--d"><b>6</b></span><span class="d d--f"><b>7</b></span><span class="d d--b"><b>8</b></span><span class="d d--a"><b>9</b></span>
+                      <span class="d d--today"><svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-taza"/></svg><b>10</b></span>
+                    </div>
+                    <div class="diary__card">
+                      <p class="diary__saved"><span class="dot"></span>Día guardado</p>
+                      <p class="diary__meta">5 flips · reto: algo rojo</p>
+                      <p class="diary__streak">Racha del grupo <b>13 días 🔥</b></p>
+                    </div>
+                    <span class="scr__home"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · El vídeo -->
+    <section class="film" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <header class="film__head">
+          <p class="eyebrow">El vídeo</p>
+          <h2 class="title title--sm" id="video-title" data-reveal>O míralo en 25&nbsp;segundos.</h2>
+        </header>
+        <figure class="film__frame" data-reveal>
+          <video id="promo" src="assets/justflip-promo.mp4" poster="assets/justflip-poster.jpg" preload="none" playsinline width="1920" height="1080" aria-label="Vídeo promocional de JustFlip, 25 segundos"></video>
+          <button class="film__play" type="button" aria-label="Reproducir el vídeo">
+            <span class="film__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.500-6.500z" fill="currentColor"/></svg></span>
+            <span>Ver el vídeo · 25 s</span>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 · Por qué JustFlip -->
+    <section class="sheet sheet--paper" id="por-que" aria-labelledby="porque-title">
+      <div class="wrap">
+        <header class="head">
+          <p class="eyebrow">Por qué JustFlip</p>
+          <h2 class="title" id="porque-title" data-reveal>No es un feed.<br>Es un pique con tu&nbsp;gente.</h2>
+        </header>
+
+        <p class="nope" data-reveal aria-label="Sin likes, sin seguidores públicos, sin filtros, sin galería, sin desconocidos, sin votaciones anónimas y sin ubicación en un mapa. Solo tu grupo, un reto y dos minutos.">
+          <span aria-hidden="true">
+            <s>Likes.</s> <s>Seguidores públicos.</s> <s>Filtros.</s> <s>Galería.</s> <s>Desconocidos.</s> <s>Votaciones anónimas.</s> <s>Ubicación en un mapa.</s>
+            <mark>Tu grupo.</mark> <mark>Un reto.</mark> <mark>Dos minutos.</mark>
+          </span>
+        </p>
+
+        <dl class="stats">
+          <div class="stat" data-reveal><dt>1</dt><dd>reto al día, de un amigo</dd></div>
+          <div class="stat" data-reveal><dt>2<small>min</small></dt><dd>para cumplirlo</dd></div>
+          <div class="stat" data-reveal><dt>0</dt><dd>likes y seguidores públicos</dd></div>
+          <div class="stat" data-reveal><dt>00:00</dt><dd>y el día se guarda</dd></div>
+        </dl>
+
+        <div class="bento">
+          <article class="tile tile--streak" data-reveal>
+            <div class="tile__text">
+              <h3>Racha de grupo</h3>
+              <p>La racha es de todos, no de una persona: solo sube si todos hacéis flip ese día. ¿Hasta dónde llegáis?</p>
+            </div>
+            <div class="streak" id="streak">
+              <p class="streak__count"><b data-streak-num>12</b><span>días 🔥</span></p>
+              <div class="streak__row" role="group" aria-label="Quién ha hecho flip hoy">
+                <button type="button" class="chipcard" aria-pressed="true"><i>M</i><span>Marco</span></button>
+                <button type="button" class="chipcard" aria-pressed="true"><i>L</i><span>Lucía</span></button>
+                <button type="button" class="chipcard" aria-pressed="true"><i>P</i><span>Pablo</span></button>
+                <button type="button" class="chipcard" aria-pressed="true"><i>I</i><span>Inés</span></button>
+                <button type="button" class="chipcard chipcard--me" aria-pressed="false"><i>Tú</i><span>Tú</span></button>
+              </div>
+              <p class="streak__msg" role="status" data-streak-msg>Faltas tú. Toca tu carta.</p>
+            </div>
+          </article>
+
+          <article class="tile" data-reveal>
+            <div class="viz viz--real" aria-hidden="true">
+              <span><s>Filtros</s></span><span><s>Galería</s></span><span><s>Repetir</s></span>
+            </div>
+            <h3>Real</h3>
+            <p>Sin filtros ni galería. Lo que hay.</p>
+          </article>
+
+          <article class="tile" data-reveal>
+            <div class="viz viz--crew" aria-hidden="true">
+              <i>M</i><i>L</i><i>P</i><i>I</i><i>Tú</i>
+              <span>Los de siempre</span>
+            </div>
+            <h3>Solo los tuyos</h3>
+            <p>Grupos de amigos. Cero desconocidos.</p>
+          </article>
+
+          <article class="tile" data-reveal>
+            <div class="viz viz--retos" aria-hidden="true">
+              <span>«tu cara de lunes»</span>
+              <span>«algo rojo»</span>
+              <span>«tu vista ahora mismo»</span>
+            </div>
+            <h3>Cada día, otro reto</h3>
+            <p>Lo pone un amigo, así que nunca es la misma foto.</p>
+          </article>
+
+          <article class="tile" data-reveal>
+            <div class="viz viz--paso" aria-hidden="true">
+              <span class="ticket"><b>Paso</b><small>1 por semana</small></span>
+            </div>
+            <h3>Tu «paso» semanal</h3>
+            <p>¿No te convence el reto? Una vez por semana puedes cambiarlo por uno de la app.</p>
+          </article>
+
+          <article class="tile tile--late" data-reveal>
+            <div class="tile__text">
+              <h3>Tarde, pero dentro</h3>
+              <p>Si no llegas a los dos minutos, sube la foto después: entra igual, marcada como «tarde».</p>
+            </div>
+            <div class="viz viz--late" aria-hidden="true">
+              <div class="miniprint">
+                <svg class="photo" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#ph-puerta"/></svg>
+                <span class="late">Tarde</span>
+                <span class="stamp">21:13</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Seguridad -->
+    <section class="safe" id="seguridad" aria-labelledby="seguridad-title">
+      <div class="wrap safe__grid">
+        <header class="safe__head">
+          <p class="eyebrow">Seguridad</p>
+          <h2 class="title title--sm" id="seguridad-title" data-reveal>La seguridad no es un extra. Está en cómo funciona.</h2>
+          <p class="lead" data-reveal>JustFlip está pensada para gente joven. Por eso lo importante viene de serie.</p>
+          <p class="safe__links" data-reveal>
+            <a class="link" href="seguridad.html">Seguridad y menores</a>
+            <a class="link" href="normas.html">Normas de la comunidad</a>
+          </p>
+        </header>
+        <ul class="safe__list">
+          <li data-reveal><b class="safe__k">16+</b><div><h3>Edad mínima: 16 años</h3><p>Pedimos la fecha de nacimiento al registrarte.</p></div></li>
+          <li data-reveal><b class="safe__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0-3-3M8 12a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7Zm-6 7c0-3 2.700-5 6-5s6 2 6 5M17 14c2.800 0 5 1.700 5 4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></b><div><h3>Solo amigos</h3><p>No hay feed de desconocidos. Solo ven tus fotos las personas de tus grupos.</p></div></li>
+          <li data-reveal><b class="safe__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></b><div><h3>Fotos privadas</h3><p>No se pueden abrir con un enlace público.</p></div></li>
+          <li data-reveal><b class="safe__k">0</b><div><h3>Nada de competir por números</h3><p>Sin likes ni seguidores públicos, sin votaciones anónimas y sin ubicación en un mapa.</p></div></li>
+          <li data-reveal><b class="safe__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><div><h3>Bloquear y denunciar</h3><p>A cualquier persona o contenido, en dos toques.</p></div></li>
+          <li data-reveal><b class="safe__k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.700 5.700 12.600 12.600" stroke="currentColor" stroke-width="2"/></svg></b><div><h3>Sin anuncios personalizados</h3><p>Para menores, ninguno.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 · Preguntas -->
+    <section class="faq" id="preguntas" aria-labelledby="preguntas-title">
+      <div class="wrap faq__grid">
+        <header class="faq__head">
+          <p class="eyebrow">Preguntas</p>
+          <h2 class="title title--sm" id="preguntas-title" data-reveal>Lo que todo el mundo pregunta.</h2>
+          <p data-reveal><a class="link" href="ayuda.html">Ver todas las preguntas</a></p>
+        </header>
+        <div class="faq__list">
+          <details name="faq" open>
+            <summary>¿Qué es «hacer flip»?</summary>
+            <p>Las fotos de tus amigos están boca abajo, como cartas. Cuando subes la tuya, les das la vuelta y entras al chat del día.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Quién pone el reto?</summary>
+            <p>Cada día la app elige a alguien del grupo como retador (o a dos, si el grupo es grande). Puede escribir el reto o elegir uno de la lista de ideas.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Y si no me gusta el reto?</summary>
+            <p>Tienes un «paso» a la semana para cambiarlo por un reto normal de la app. Y cualquier reto se puede denunciar.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Y si no llego a tiempo?</summary>
+            <p>Puedes subir la foto más tarde: entra igual, pero se marca como «tarde».</p>
+          </details>
+          <details name="faq">
+            <summary>¿Qué es la racha?</summary>
+            <p>La racha es del grupo, no de una persona: solo sube si todos hacéis flip ese día.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Quién ve mis fotos?</summary>
+            <p>Solo las personas de tus grupos. No hay feed de desconocidos ni likes públicos. Más en <a href="privacidad.html">privacidad</a>.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cuántos años hay que tener?</summary>
+            <p>16 o más.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cuánto cuesta?</summary>
+            <p>Es gratis.</p>
+          </details>
+          <details name="faq">
+            <summary>¿Cuándo sale?</summary>
+            <p>En Navidad, para iOS y Android.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Cierre -->
+    <section class="sheet sheet--lime cta" id="pronto" aria-labelledby="pronto-title">
+      <div class="wrap cta__in">
+        <p class="eyebrow">Llega en Navidad</p>
+        <h2 class="cta__title" id="pronto-title" data-reveal>Ve preparando<br>a tu grupo.</h2>
+        <p class="cta__lead" data-reveal>JustFlip llega a iOS y Android. Pásales el enlace y que nadie diga que no avisaste.</p>
+        <div class="cta__actions" data-reveal>
+          <a class="btn btn--ink" data-wa href="https://wa.me/?text=Te%20reto%20a%20hacer%20flip.%20JustFlip%20llega%20en%20Navidad%3A%20una%20foto%20real%20al%20d%C3%ADa%20y%20el%20reto%20lo%20pone%20un%20amigo.%20https%3A%2F%2Fjustflip-five.vercel.app%2F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4A8 8 0 1 1 20 11.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Enviar por WhatsApp
+          </a>
+          <button class="btn btn--line" type="button" data-copy hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 5.500A1.500 1.500 0 0 0 13.500 4h-8A1.500 1.500 0 0 0 4 5.500v8A1.500 1.500 0 0 0 5.500 15" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span data-copy-label>Copiar enlace</span>
+          </button>
+        </div>
+        <ul class="stores" aria-label="Disponibilidad">
+          <li><small>Próximamente en</small>App Store</li>
+          <li><small>Próximamente en</small>Google Play</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer:start -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="logo" href="./" aria-label="JustFlip, inicio">
+          <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="22" width="40" height="54" rx="7" fill="#C6F432" transform="rotate(14 50 50)"/><rect x="30" y="23" width="40" height="54" rx="7" fill="#fff" transform="rotate(-9 50 50)"/></svg>
+          <span class="logo__word"><span>just</span><b>flip</b></span>
+        </a>
+        <p class="footer__claim">Tus amigos te retan. Tú haces flip.</p>
+      </div>
+      <div class="footer__cols">
+        <nav class="footer__col" aria-label="JustFlip">
+          <h2>JustFlip</h2>
+          <a href="./#como-funciona">Cómo funciona</a>
+          <a href="./#por-que">Por qué JustFlip</a>
+          <a href="./#video">El vídeo</a>
+          <a href="ayuda.html">Preguntas frecuentes</a>
+        </nav>
+        <nav class="footer__col" aria-label="Seguridad">
+          <h2>Seguridad</h2>
+          <a href="seguridad.html">Seguridad y menores</a>
+          <a href="normas.html">Normas de la comunidad</a>
+          <a href="dsa.html">Ley de Servicios Digitales</a>
+        </nav>
+        <nav class="footer__col" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="terminos.html">Términos de uso</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="aviso-legal.html">Aviso legal</a>
+        </nav>
+      </div>
+      <p class="footer__copy">© <span data-year>2026</span> JustFlip · Hecho para picarse con los amigos.</p>
+    </div>
+    <div class="footer__giant" aria-hidden="true"><span>just</span><b>flip</b></div>
+  </footer>
+  <!-- footer:end -->
+
+  <div class="toast" role="status" aria-live="polite" id="toast"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
