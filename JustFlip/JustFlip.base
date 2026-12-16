@@ -1,0 +1,77 @@
+filters:
+  and:
+    - 'proyecto == "JustFlip"'
+    - 'file.ext == "md"'
+
+formulas:
+  dias: 'if(fecha, (date(fecha) - today()).days, "")'
+  aviso: 'if(estado == "Hecho", "✅", if(fecha && date(fecha) < today(), "⚠️ Vencida", ""))'
+
+properties:
+  note.tipo:
+    displayName: Tipo
+  note.estado:
+    displayName: Estado
+  note.fecha:
+    displayName: Fecha
+  formula.dias:
+    displayName: "Días restantes"
+  formula.aviso:
+    displayName: Aviso
+
+views:
+  - type: kanban
+    name: "Tablero"
+    groupBy:
+      property: note.estado
+      direction: ASC
+    groupOrder:
+      - Por hacer
+      - En curso
+      - Hecho
+    order:
+      - file.name
+      - tipo
+      - fecha
+
+  - type: table
+    name: "Fases de desarrollo"
+    filters: 'tipo == "Fase"'
+    sort:
+      - property: orden
+        direction: ASC
+    order:
+      - file.name
+      - estado
+
+  - type: table
+    name: "Lanzamiento"
+    filters: 'tipo == "Lanzamiento"'
+    sort:
+      - property: orden
+        direction: ASC
+    order:
+      - file.name
+      - fecha
+      - formula.dias
+      - formula.aviso
+      - estado
+
+  - type: table
+    name: "Pendientes"
+    filters: 'tipo == "Pendiente"'
+    sort:
+      - property: orden
+        direction: ASC
+    order:
+      - file.name
+      - estado
+
+  - type: list
+    name: "Contenido hecho"
+    filters: 'tipo == "Contenido"'
+    sort:
+      - property: orden
+        direction: ASC
+    order:
+      - file.name
