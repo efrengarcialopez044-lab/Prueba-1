@@ -151,3 +151,9 @@ Para seguir el día a día hace falta medir en la app al menos estos eventos: `g
 5. Diseñar las portadas de los vídeos.
 6. Definir con desarrollo los eventos de medición.
 7. **Decisión pendiente:** si el 20/12 la app no está enviada, mover el lanzamiento a la vuelta a clase (08/01).
+
+## Recursos
+
+- Textos: [[Contenido de lanzamiento]]
+- Métricas: [[Métricas de lanzamiento]]
+- Portadas en Canva: [V1 ¿Qué es flip?](https://canva.link/pann10fz6h7qrzq) · [V3 Racha de grupo](https://canva.link/vfteehiavcpnkzq) · [V7 Ya está aquí](https://canva.link/1az8tr2w0qfooee)
