@@ -7,3 +7,7 @@ tags: [justflip]
 ---
 
 Brief v2 y prompt por fases.
+
+## Relacionado
+- [[Tecnología]]
+- [[JustFlip]]

@@ -7,3 +7,7 @@ tags: [justflip]
 ---
 
 Flips, rachas, mascotas y privacidad.
+
+## Relacionado
+- [[Perfil]]
+- [[JustFlip]]

@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 DMs en tiempo real solo entre amigos; chat de grupo separado; enviado/leído y notificaciones.
+
+## Relacionado
+- [[Mensajes]]
+- [[Chat del grupo]]
+- [[JustFlip]]

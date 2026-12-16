@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 Después de España.
+
+## Relacionado
+- [[Lanzamiento]]
+- [[Zonas horarias]]
+- [[JustFlip]]

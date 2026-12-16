@@ -8,3 +8,8 @@ tags: [justflip]
 ---
 
 Vídeos de presentación ya grabados.
+
+## Relacionado
+- [[Lanzamiento]]
+- [[Marca]]
+- [[JustFlip]]

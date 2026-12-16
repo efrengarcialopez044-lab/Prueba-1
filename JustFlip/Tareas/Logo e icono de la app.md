@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 Versiones para fondo claro y oscuro.
+
+## Relacionado
+- [[Marca]]
+- [[Colores]]
+- [[JustFlip]]

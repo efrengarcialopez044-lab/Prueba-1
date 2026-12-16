@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 Decidir a partir de cuántos miembros.
+
+## Relacionado
+- [[Retador]]
+- [[Grupos]]
+- [[JustFlip]]

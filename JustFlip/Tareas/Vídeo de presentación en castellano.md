@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 Motion graphic, voz Gala.
+
+## Relacionado
+- [[Marca]]
+- [[Lanzamiento]]
+- [[JustFlip]]

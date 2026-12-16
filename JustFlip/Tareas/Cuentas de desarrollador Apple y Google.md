@@ -7,3 +7,8 @@ tags: [justflip]
 ---
 
 Con un adulto.
+
+## Relacionado
+- [[Tecnología]]
+- [[Lanzamiento]]
+- [[JustFlip]]

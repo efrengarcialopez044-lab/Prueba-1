@@ -8,3 +8,8 @@ tags: [justflip]
 ---
 
 Anuncio de 30 s.
+
+## Relacionado
+- [[Lanzamiento]]
+- [[Marca]]
+- [[JustFlip]]

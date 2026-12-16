@@ -8,3 +8,8 @@ tags: [justflip]
 ---
 
 Navidades 2026.
+
+## Relacionado
+- [[Lanzamiento]]
+- [[Zonas horarias]]
+- [[JustFlip]]

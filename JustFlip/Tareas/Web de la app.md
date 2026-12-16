@@ -7,3 +7,7 @@ tags: [justflip]
 ---
 
 
+
+## Relacionado
+- [[Marca]]
+- [[JustFlip]]

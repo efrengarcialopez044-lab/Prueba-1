@@ -7,3 +7,7 @@ tags: [justflip]
 ---
 
 Renders, imágenes, bundle, listas largas y arranque.
+
+## Relacionado
+- [[Tecnología]]
+- [[JustFlip]]

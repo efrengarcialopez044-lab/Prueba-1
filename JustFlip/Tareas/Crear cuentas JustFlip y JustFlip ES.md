@@ -8,3 +8,8 @@ tags: [justflip]
 ---
 
 Redes sociales de la marca.
+
+## Relacionado
+- [[Lanzamiento]]
+- [[Marca]]
+- [[JustFlip]]

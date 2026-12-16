@@ -13,4 +13,11 @@ Red social para jóvenes (16+, España primero): cada día un amigo del grupo po
 - **Lanzamiento:** Navidades 2026 en España; después UK, Francia, Europa y USA.
 - **Dinero:** gratis al principio; retos patrocinados, extras de pago, eventos.
 
+## Mapa
+- **Producto:** [[Retador]], [[Reto]], [[Flip]], [[Validación con IA]], [[Racha]], [[Mascotas]], [[Grupos]], [[Chat del grupo]], [[Feed]], [[Perfil]], [[Mensajes]], [[Privacidad]]
+- **Marca:** [[Marca]], [[Colores]], [[Tipografías]], [[Tono]]
+- **Negocio:** [[Tecnología]], [[Zonas horarias]], [[Lanzamiento]], [[Monetización]]
+
+Vista visual: [[Red JustFlip.canvas]]
+
 ![[JustFlip.base]]
