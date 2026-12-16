@@ -13,8 +13,8 @@
   {
    "id": "n0",
    "type": "file",
-   "file": "JustFlip/Conceptos/Retador.md",
-   "x": 620,
+   "file": "JustFlip/Conceptos/Chat del grupo.md",
+   "x": 720,
    "y": -50,
    "width": 260,
    "height": 100,
@@ -23,19 +23,19 @@
   {
    "id": "n1",
    "type": "file",
-   "file": "JustFlip/Conceptos/Reto.md",
-   "x": 583,
-   "y": 181,
+   "file": "JustFlip/Conceptos/Colores.md",
+   "x": 693,
+   "y": 161,
    "width": 260,
    "height": 100,
-   "color": "4"
+   "color": "5"
   },
   {
    "id": "n2",
    "type": "file",
-   "file": "JustFlip/Conceptos/Flip.md",
-   "x": 476,
-   "y": 390,
+   "file": "JustFlip/Conceptos/Feed.md",
+   "x": 614,
+   "y": 359,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -43,9 +43,9 @@
   {
    "id": "n3",
    "type": "file",
-   "file": "JustFlip/Conceptos/Validación con IA.md",
-   "x": 310,
-   "y": 556,
+   "file": "JustFlip/Conceptos/Flip.md",
+   "x": 489,
+   "y": 531,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -53,9 +53,9 @@
   {
    "id": "n4",
    "type": "file",
-   "file": "JustFlip/Conceptos/Racha.md",
-   "x": 101,
-   "y": 663,
+   "file": "JustFlip/Conceptos/Foto tarde.md",
+   "x": 325,
+   "y": 667,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -63,9 +63,9 @@
   {
    "id": "n5",
    "type": "file",
-   "file": "JustFlip/Conceptos/Mascotas.md",
-   "x": -130,
-   "y": 700,
+   "file": "JustFlip/Conceptos/Grupos.md",
+   "x": 132,
+   "y": 758,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -73,9 +73,9 @@
   {
    "id": "n6",
    "type": "file",
-   "file": "JustFlip/Conceptos/Grupos.md",
-   "x": -361,
-   "y": 663,
+   "file": "JustFlip/Conceptos/Hora sorpresa.md",
+   "x": -77,
+   "y": 798,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -83,29 +83,29 @@
   {
    "id": "n7",
    "type": "file",
-   "file": "JustFlip/Conceptos/Chat del grupo.md",
-   "x": -570,
-   "y": 556,
+   "file": "JustFlip/Conceptos/Lanzamiento.md",
+   "x": -289,
+   "y": 784,
    "width": 260,
    "height": 100,
-   "color": "4"
+   "color": "6"
   },
   {
    "id": "n8",
    "type": "file",
-   "file": "JustFlip/Conceptos/Feed.md",
-   "x": -736,
-   "y": 390,
+   "file": "JustFlip/Conceptos/Marca.md",
+   "x": -491,
+   "y": 719,
    "width": 260,
    "height": 100,
-   "color": "4"
+   "color": "5"
   },
   {
    "id": "n9",
    "type": "file",
-   "file": "JustFlip/Conceptos/Perfil.md",
-   "x": -843,
-   "y": 181,
+   "file": "JustFlip/Conceptos/Mascotas.md",
+   "x": -671,
+   "y": 604,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -114,8 +114,8 @@
    "id": "n10",
    "type": "file",
    "file": "JustFlip/Conceptos/Mensajes.md",
-   "x": -880,
-   "y": -50,
+   "x": -817,
+   "y": 449,
    "width": 260,
    "height": 100,
    "color": "4"
@@ -123,89 +123,139 @@
   {
    "id": "n11",
    "type": "file",
-   "file": "JustFlip/Conceptos/Privacidad.md",
-   "x": -843,
-   "y": -281,
+   "file": "JustFlip/Conceptos/Monetización.md",
+   "x": -920,
+   "y": 262,
+   "width": 260,
+   "height": 100,
+   "color": "6"
+  },
+  {
+   "id": "n12",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Paso semanal.md",
+   "x": -973,
+   "y": 56,
    "width": 260,
    "height": 100,
    "color": "4"
   },
   {
-   "id": "n12",
-   "type": "file",
-   "file": "JustFlip/Conceptos/Marca.md",
-   "x": -736,
-   "y": -490,
-   "width": 260,
-   "height": 100,
-   "color": "5"
-  },
-  {
    "id": "n13",
    "type": "file",
-   "file": "JustFlip/Conceptos/Colores.md",
-   "x": -570,
-   "y": -656,
+   "file": "JustFlip/Conceptos/Perfil.md",
+   "x": -973,
+   "y": -156,
    "width": 260,
    "height": 100,
-   "color": "5"
+   "color": "4"
   },
   {
    "id": "n14",
    "type": "file",
-   "file": "JustFlip/Conceptos/Tipografías.md",
-   "x": -361,
-   "y": -763,
+   "file": "JustFlip/Conceptos/Privacidad.md",
+   "x": -920,
+   "y": -362,
    "width": 260,
    "height": 100,
-   "color": "5"
+   "color": "4"
   },
   {
    "id": "n15",
    "type": "file",
-   "file": "JustFlip/Conceptos/Tono.md",
-   "x": -130,
-   "y": -800,
+   "file": "JustFlip/Conceptos/Racha.md",
+   "x": -817,
+   "y": -549,
+   "width": 260,
+   "height": 100,
+   "color": "4"
+  },
+  {
+   "id": "n16",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Retador.md",
+   "x": -671,
+   "y": -704,
+   "width": 260,
+   "height": 100,
+   "color": "4"
+  },
+  {
+   "id": "n17",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Reto.md",
+   "x": -491,
+   "y": -819,
+   "width": 260,
+   "height": 100,
+   "color": "4"
+  },
+  {
+   "id": "n18",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Seguridad.md",
+   "x": -289,
+   "y": -884,
+   "width": 260,
+   "height": 100,
+   "color": "4"
+  },
+  {
+   "id": "n19",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Tecnología.md",
+   "x": -77,
+   "y": -898,
+   "width": 260,
+   "height": 100,
+   "color": "6"
+  },
+  {
+   "id": "n20",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Tipografías.md",
+   "x": 132,
+   "y": -858,
    "width": 260,
    "height": 100,
    "color": "5"
   },
   {
-   "id": "n16",
+   "id": "n21",
    "type": "file",
-   "file": "JustFlip/Conceptos/Tecnología.md",
-   "x": 101,
-   "y": -763,
+   "file": "JustFlip/Conceptos/Tono.md",
+   "x": 325,
+   "y": -767,
    "width": 260,
    "height": 100,
-   "color": "6"
+   "color": "5"
   },
   {
-   "id": "n17",
+   "id": "n22",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Validación con IA.md",
+   "x": 489,
+   "y": -631,
+   "width": 260,
+   "height": 100,
+   "color": "4"
+  },
+  {
+   "id": "n23",
+   "type": "file",
+   "file": "JustFlip/Conceptos/Web de JustFlip.md",
+   "x": 614,
+   "y": -459,
+   "width": 260,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "n24",
    "type": "file",
    "file": "JustFlip/Conceptos/Zonas horarias.md",
-   "x": 310,
-   "y": -656,
-   "width": 260,
-   "height": 100,
-   "color": "6"
-  },
-  {
-   "id": "n18",
-   "type": "file",
-   "file": "JustFlip/Conceptos/Lanzamiento.md",
-   "x": 476,
-   "y": -490,
-   "width": 260,
-   "height": 100,
-   "color": "6"
-  },
-  {
-   "id": "n19",
-   "type": "file",
-   "file": "JustFlip/Conceptos/Monetización.md",
-   "x": 583,
-   "y": -281,
+   "x": 693,
+   "y": -261,
    "width": 260,
    "height": 100,
    "color": "6"
@@ -213,22 +263,11 @@
  ],
  "edges": [
   {
-   "id": "e0_1",
-   "fromNode": "n0",
-   "toNode": "n1",
-   "toEnd": "none"
-  },
-  {
-   "id": "e0_2",
-   "fromNode": "n0",
-   "toNode": "n2",
-   "toEnd": "none"
-  },
-  {
-   "id": "e0_6",
-   "fromNode": "n0",
-   "toNode": "n6",
-   "toEnd": "none"
+   "id": "h0",
+   "fromNode": "hub",
+   "toNode": "n0",
+   "toEnd": "none",
+   "color": "3"
   },
   {
    "id": "e0_3",
@@ -237,185 +276,16 @@
    "toEnd": "none"
   },
   {
-   "id": "e1_2",
-   "fromNode": "n1",
-   "toNode": "n2",
-   "toEnd": "none"
-  },
-  {
-   "id": "e1_17",
-   "fromNode": "n1",
-   "toNode": "n17",
-   "toEnd": "none"
-  },
-  {
-   "id": "e1_19",
-   "fromNode": "n1",
-   "toNode": "n19",
-   "toEnd": "none"
-  },
-  {
-   "id": "e2_3",
-   "fromNode": "n2",
-   "toNode": "n3",
-   "toEnd": "none"
-  },
-  {
-   "id": "e2_4",
-   "fromNode": "n2",
-   "toNode": "n4",
-   "toEnd": "none"
-  },
-  {
-   "id": "e2_7",
-   "fromNode": "n2",
-   "toNode": "n7",
-   "toEnd": "none"
-  },
-  {
-   "id": "e3_1",
-   "fromNode": "n3",
-   "toNode": "n1",
-   "toEnd": "none"
-  },
-  {
-   "id": "e3_16",
-   "fromNode": "n3",
-   "toNode": "n16",
-   "toEnd": "none"
-  },
-  {
-   "id": "e3_4",
-   "fromNode": "n3",
-   "toNode": "n4",
-   "toEnd": "none"
-  },
-  {
-   "id": "e4_5",
-   "fromNode": "n4",
+   "id": "e0_5",
+   "fromNode": "n0",
    "toNode": "n5",
    "toEnd": "none"
   },
   {
-   "id": "e4_6",
-   "fromNode": "n4",
-   "toNode": "n6",
-   "toEnd": "none"
-  },
-  {
-   "id": "e4_17",
-   "fromNode": "n4",
-   "toNode": "n17",
-   "toEnd": "none"
-  },
-  {
-   "id": "e5_6",
-   "fromNode": "n5",
-   "toNode": "n6",
-   "toEnd": "none"
-  },
-  {
-   "id": "e5_19",
-   "fromNode": "n5",
-   "toNode": "n19",
-   "toEnd": "none"
-  },
-  {
-   "id": "e6_7",
-   "fromNode": "n6",
-   "toNode": "n7",
-   "toEnd": "none"
-  },
-  {
-   "id": "e7_10",
-   "fromNode": "n7",
+   "id": "e0_10",
+   "fromNode": "n0",
    "toNode": "n10",
    "toEnd": "none"
-  },
-  {
-   "id": "e8_9",
-   "fromNode": "n8",
-   "toNode": "n9",
-   "toEnd": "none"
-  },
-  {
-   "id": "e8_11",
-   "fromNode": "n8",
-   "toNode": "n11",
-   "toEnd": "none"
-  },
-  {
-   "id": "e9_5",
-   "fromNode": "n9",
-   "toNode": "n5",
-   "toEnd": "none"
-  },
-  {
-   "id": "e9_11",
-   "fromNode": "n9",
-   "toNode": "n11",
-   "toEnd": "none"
-  },
-  {
-   "id": "e10_9",
-   "fromNode": "n10",
-   "toNode": "n9",
-   "toEnd": "none"
-  },
-  {
-   "id": "e12_13",
-   "fromNode": "n12",
-   "toNode": "n13",
-   "toEnd": "none"
-  },
-  {
-   "id": "e12_14",
-   "fromNode": "n12",
-   "toNode": "n14",
-   "toEnd": "none"
-  },
-  {
-   "id": "e12_15",
-   "fromNode": "n12",
-   "toNode": "n15",
-   "toEnd": "none"
-  },
-  {
-   "id": "e13_14",
-   "fromNode": "n13",
-   "toNode": "n14",
-   "toEnd": "none"
-  },
-  {
-   "id": "e16_17",
-   "fromNode": "n16",
-   "toNode": "n17",
-   "toEnd": "none"
-  },
-  {
-   "id": "e17_18",
-   "fromNode": "n17",
-   "toNode": "n18",
-   "toEnd": "none"
-  },
-  {
-   "id": "e18_12",
-   "fromNode": "n18",
-   "toNode": "n12",
-   "toEnd": "none"
-  },
-  {
-   "id": "e18_19",
-   "fromNode": "n18",
-   "toNode": "n19",
-   "toEnd": "none"
-  },
-  {
-   "id": "h0",
-   "fromNode": "hub",
-   "toNode": "n0",
-   "toEnd": "none",
-   "color": "3"
   },
   {
    "id": "h1",
@@ -425,11 +295,41 @@
    "color": "3"
   },
   {
+   "id": "e1_8",
+   "fromNode": "n1",
+   "toNode": "n8",
+   "toEnd": "none"
+  },
+  {
+   "id": "e1_20",
+   "fromNode": "n1",
+   "toNode": "n20",
+   "toEnd": "none"
+  },
+  {
    "id": "h2",
    "fromNode": "hub",
    "toNode": "n2",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e2_13",
+   "fromNode": "n2",
+   "toNode": "n13",
+   "toEnd": "none"
+  },
+  {
+   "id": "e2_14",
+   "fromNode": "n2",
+   "toNode": "n14",
+   "toEnd": "none"
+  },
+  {
+   "id": "e2_18",
+   "fromNode": "n2",
+   "toNode": "n18",
+   "toEnd": "none"
   },
   {
    "id": "h3",
@@ -439,11 +339,41 @@
    "color": "3"
   },
   {
+   "id": "e3_4",
+   "fromNode": "n3",
+   "toNode": "n4",
+   "toEnd": "none"
+  },
+  {
+   "id": "e3_15",
+   "fromNode": "n3",
+   "toNode": "n15",
+   "toEnd": "none"
+  },
+  {
+   "id": "e3_17",
+   "fromNode": "n3",
+   "toNode": "n17",
+   "toEnd": "none"
+  },
+  {
+   "id": "e3_22",
+   "fromNode": "n3",
+   "toNode": "n22",
+   "toEnd": "none"
+  },
+  {
    "id": "h4",
    "fromNode": "hub",
    "toNode": "n4",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e4_15",
+   "fromNode": "n4",
+   "toNode": "n15",
+   "toEnd": "none"
   },
   {
    "id": "h5",
@@ -453,11 +383,47 @@
    "color": "3"
   },
   {
+   "id": "e5_9",
+   "fromNode": "n5",
+   "toNode": "n9",
+   "toEnd": "none"
+  },
+  {
+   "id": "e5_15",
+   "fromNode": "n5",
+   "toNode": "n15",
+   "toEnd": "none"
+  },
+  {
+   "id": "e5_16",
+   "fromNode": "n5",
+   "toNode": "n16",
+   "toEnd": "none"
+  },
+  {
    "id": "h6",
    "fromNode": "hub",
    "toNode": "n6",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e6_16",
+   "fromNode": "n6",
+   "toNode": "n16",
+   "toEnd": "none"
+  },
+  {
+   "id": "e6_17",
+   "fromNode": "n6",
+   "toNode": "n17",
+   "toEnd": "none"
+  },
+  {
+   "id": "e6_24",
+   "fromNode": "n6",
+   "toNode": "n24",
+   "toEnd": "none"
   },
   {
    "id": "h7",
@@ -467,11 +433,41 @@
    "color": "3"
   },
   {
+   "id": "e7_8",
+   "fromNode": "n7",
+   "toNode": "n8",
+   "toEnd": "none"
+  },
+  {
+   "id": "e7_11",
+   "fromNode": "n7",
+   "toNode": "n11",
+   "toEnd": "none"
+  },
+  {
+   "id": "e7_24",
+   "fromNode": "n7",
+   "toNode": "n24",
+   "toEnd": "none"
+  },
+  {
    "id": "h8",
    "fromNode": "hub",
    "toNode": "n8",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e8_20",
+   "fromNode": "n8",
+   "toNode": "n20",
+   "toEnd": "none"
+  },
+  {
+   "id": "e8_21",
+   "fromNode": "n8",
+   "toNode": "n21",
+   "toEnd": "none"
   },
   {
    "id": "h9",
@@ -481,11 +477,29 @@
    "color": "3"
   },
   {
+   "id": "e9_11",
+   "fromNode": "n9",
+   "toNode": "n11",
+   "toEnd": "none"
+  },
+  {
+   "id": "e9_15",
+   "fromNode": "n9",
+   "toNode": "n15",
+   "toEnd": "none"
+  },
+  {
    "id": "h10",
    "fromNode": "hub",
    "toNode": "n10",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e10_13",
+   "fromNode": "n10",
+   "toNode": "n13",
+   "toEnd": "none"
   },
   {
    "id": "h11",
@@ -495,11 +509,35 @@
    "color": "3"
   },
   {
+   "id": "e11_17",
+   "fromNode": "n11",
+   "toNode": "n17",
+   "toEnd": "none"
+  },
+  {
+   "id": "e11_18",
+   "fromNode": "n11",
+   "toNode": "n18",
+   "toEnd": "none"
+  },
+  {
    "id": "h12",
    "fromNode": "hub",
    "toNode": "n12",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e12_17",
+   "fromNode": "n12",
+   "toNode": "n17",
+   "toEnd": "none"
+  },
+  {
+   "id": "e12_18",
+   "fromNode": "n12",
+   "toNode": "n18",
+   "toEnd": "none"
   },
   {
    "id": "h13",
@@ -509,11 +547,29 @@
    "color": "3"
   },
   {
+   "id": "e9_13",
+   "fromNode": "n9",
+   "toNode": "n13",
+   "toEnd": "none"
+  },
+  {
+   "id": "e13_14",
+   "fromNode": "n13",
+   "toNode": "n14",
+   "toEnd": "none"
+  },
+  {
    "id": "h14",
    "fromNode": "hub",
    "toNode": "n14",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e14_18",
+   "fromNode": "n14",
+   "toNode": "n18",
+   "toEnd": "none"
   },
   {
    "id": "h15",
@@ -523,6 +579,12 @@
    "color": "3"
   },
   {
+   "id": "e15_24",
+   "fromNode": "n15",
+   "toNode": "n24",
+   "toEnd": "none"
+  },
+  {
    "id": "h16",
    "fromNode": "hub",
    "toNode": "n16",
@@ -530,11 +592,35 @@
    "color": "3"
   },
   {
+   "id": "e3_16",
+   "fromNode": "n3",
+   "toNode": "n16",
+   "toEnd": "none"
+  },
+  {
+   "id": "e16_17",
+   "fromNode": "n16",
+   "toNode": "n17",
+   "toEnd": "none"
+  },
+  {
+   "id": "e16_22",
+   "fromNode": "n16",
+   "toNode": "n22",
+   "toEnd": "none"
+  },
+  {
    "id": "h17",
    "fromNode": "hub",
    "toNode": "n17",
    "toEnd": "none",
    "color": "3"
+  },
+  {
+   "id": "e17_24",
+   "fromNode": "n17",
+   "toNode": "n24",
+   "toEnd": "none"
   },
   {
    "id": "h18",
@@ -547,6 +633,89 @@
    "id": "h19",
    "fromNode": "hub",
    "toNode": "n19",
+   "toEnd": "none",
+   "color": "3"
+  },
+  {
+   "id": "e19_22",
+   "fromNode": "n19",
+   "toNode": "n22",
+   "toEnd": "none"
+  },
+  {
+   "id": "e19_24",
+   "fromNode": "n19",
+   "toNode": "n24",
+   "toEnd": "none"
+  },
+  {
+   "id": "h20",
+   "fromNode": "hub",
+   "toNode": "n20",
+   "toEnd": "none",
+   "color": "3"
+  },
+  {
+   "id": "h21",
+   "fromNode": "hub",
+   "toNode": "n21",
+   "toEnd": "none",
+   "color": "3"
+  },
+  {
+   "id": "h22",
+   "fromNode": "hub",
+   "toNode": "n22",
+   "toEnd": "none",
+   "color": "3"
+  },
+  {
+   "id": "e15_22",
+   "fromNode": "n15",
+   "toNode": "n22",
+   "toEnd": "none"
+  },
+  {
+   "id": "e17_22",
+   "fromNode": "n17",
+   "toNode": "n22",
+   "toEnd": "none"
+  },
+  {
+   "id": "h23",
+   "fromNode": "hub",
+   "toNode": "n23",
+   "toEnd": "none",
+   "color": "3"
+  },
+  {
+   "id": "e6_23",
+   "fromNode": "n6",
+   "toNode": "n23",
+   "toEnd": "none"
+  },
+  {
+   "id": "e7_23",
+   "fromNode": "n7",
+   "toNode": "n23",
+   "toEnd": "none"
+  },
+  {
+   "id": "e8_23",
+   "fromNode": "n8",
+   "toNode": "n23",
+   "toEnd": "none"
+  },
+  {
+   "id": "e18_23",
+   "fromNode": "n18",
+   "toNode": "n23",
+   "toEnd": "none"
+  },
+  {
+   "id": "h24",
+   "fromNode": "hub",
+   "toNode": "n24",
    "toEnd": "none",
    "color": "3"
   }

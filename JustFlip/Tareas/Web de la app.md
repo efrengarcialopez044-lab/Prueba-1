@@ -9,5 +9,6 @@ tags: [justflip]
 
 
 ## Relacionado
+- [[Web de JustFlip]]
 - [[Marca]]
 - [[JustFlip]]

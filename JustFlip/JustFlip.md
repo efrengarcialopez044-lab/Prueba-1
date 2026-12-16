@@ -14,8 +14,8 @@ Red social para jóvenes (16+, España primero): cada día un amigo del grupo po
 - **Dinero:** gratis al principio; retos patrocinados, extras de pago, eventos.
 
 ## Mapa
-- **Producto:** [[Retador]], [[Reto]], [[Flip]], [[Validación con IA]], [[Racha]], [[Mascotas]], [[Grupos]], [[Chat del grupo]], [[Feed]], [[Perfil]], [[Mensajes]], [[Privacidad]]
-- **Marca:** [[Marca]], [[Colores]], [[Tipografías]], [[Tono]]
+- **Producto:** [[Retador]], [[Reto]], [[Flip]], [[Validación con IA]], [[Racha]], [[Mascotas]], [[Grupos]], [[Chat del grupo]], [[Feed]], [[Perfil]], [[Mensajes]], [[Privacidad]], [[Hora sorpresa]], [[Paso semanal]], [[Foto tarde]], [[Seguridad]]
+- **Marca:** [[Marca]], [[Colores]], [[Tipografías]], [[Tono]], [[Web de JustFlip]]
 - **Negocio:** [[Tecnología]], [[Zonas horarias]], [[Lanzamiento]], [[Monetización]]
 
 Vista visual: [[Red JustFlip.canvas]]
