@@ -150,6 +150,7 @@ body[data-tono=navidad] .nieve::before,body[data-tono=navidad] .nieve::after{ani
 /* ── Las cartas ── */
 .cartas{padding:26svh 0 30svh}
 .carta{padding-inline:var(--margen);display:grid;gap:2.4rem;justify-items:center}
+.carta+.carta{margin-top:30svh}
 .carta__intro{justify-self:start}
 .carta h2{font-size:clamp(3.1rem,11vw,8rem);margin-bottom:.25em}
 .sobre{position:relative;width:min(84vw,520px);aspect-ratio:3/2;perspective:1100px;transform:rotate(-2deg);transition:transform .7s var(--suave);color:var(--tinta);--sobre:#efe5d1;--dentro:#cdb893;margin-top:2rem}
