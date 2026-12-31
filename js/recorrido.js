@@ -55,7 +55,10 @@
     const medio = innerHeight * 0.55;
     const enPantalla = capitulos.filter((c) => !c.hidden);
     actual = enPantalla.findLast((c) => c.getBoundingClientRect().top <= medio) || enPantalla[0];
-    if (cuerpo.dataset.tono !== actual.dataset.tono) cuerpo.dataset.tono = actual.dataset.tono;
+    // Dentro de la historia, algunos momentos traen su propio tono
+    const momento = [...actual.querySelectorAll('.etapa[data-tono]')].findLast((m) => m.getBoundingClientRect().top <= medio);
+    const { tono } = (momento || actual).dataset;
+    if (cuerpo.dataset.tono !== tono) cuerpo.dataset.tono = tono;
     cuerpo.classList.toggle('portada', actual.id === 'inicio');
     WEB.alDesplazar.forEach((f) => f());
   }

@@ -12,23 +12,40 @@
 
   // Posición de cada recuerdo según cuántos haya en la página: [x, y, ancho, giro]
   const SITIOS = {
-    1: [['13%', '11%', '74%', -2]],
-    2: [['6%', '5%', '55%', -3], ['41%', '47%', '53%', 2.5]],
-    3: [['5%', '4%', '49%', -4], ['49%', '29%', '46%', 3], ['8%', '58%', '45%', -1.5]]
+    1: [['10%', '8%', '80%', -2]],
+    2: [['5%', '4%', '55%', -3], ['41%', '43%', '54%', 2.5]],
+    3: [['4%', '3%', '47%', -4], ['49%', '27%', '46%', 3], ['7%', '53%', '45%', -1.5]]
   };
   const SITIOS_CAPTURA = {
     1: [['20%', '6%', '60%', -1]],
     2: [['6%', '6%', '42%', -2], ['52%', '22%', '42%', 1.5]],
     3: [['4%', '5%', '38%', -2], ['55%', '9%', '38%', 2], ['30%', '48%', '36%', -1]]
   };
+  const SITIOS_VIDEO = {
+    1: [['20%', '8%', '58%', -1]],
+    2: [['5%', '4%', '52%', -2], ['44%', '28%', '52%', 1.5]],
+    3: [['5%', '3%', '41%', -2], ['54%', '9%', '41%', 2], ['28%', '46%', '41%', -1]]
+  };
+  // La tira de fotomatón ocupa la izquierda y lo demás se coloca a su lado
+  const SITIOS_TIRA = {
+    1: [['37%', '4%', '26%', -1]],
+    2: [['6%', '4%', '26%', -1.5], ['37%', '22%', '58%', 2.5]],
+    3: [['6%', '4%', '25%', -1.5], ['38%', '4%', '55%', 2], ['40%', '48%', '53%', -2]]
+  };
   const visibles = [];
+  // Los vídeos con versión corta se mueven en la página, sin sonido, solo mientras se ven
+  const mueveSolo = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {}); else target.pause();
+  }), { threshold: 0.4 });
   const paginas = CONTENIDO.album
     .map((p) => p.recuerdos.filter((r) => r.archivo || edicion).slice(0, 3))
     .filter((p) => p.length);
 
   for (const recuerdos of paginas) {
     const pagina = crea('div', 'pagina');
-    const sitios = (recuerdos.every((r) => r.tipo === 'captura') ? SITIOS_CAPTURA : SITIOS)[recuerdos.length];
+    const todos = (tipo) => recuerdos.every((r) => r.tipo === tipo);
+    const plano = recuerdos[0].tipo === 'tira' ? SITIOS_TIRA : todos('captura') ? SITIOS_CAPTURA : todos('video') ? SITIOS_VIDEO : SITIOS;
+    const sitios = plano[recuerdos.length];
     recuerdos.forEach((r, i) => pagina.append(recuerdo(r, sitios[i])));
     album.append(pagina);
   }
@@ -44,7 +61,10 @@
       const medio = crea(r.tipo === 'video' ? 'video' : 'img');
       if (r.tipo === 'video') {
         medio.muted = true; medio.playsInline = true; medio.preload = 'metadata';
-        medio.src = `${r.archivo}#t=0.1`; // en iPhone hace que se vea el primer fotograma
+        medio.loop = true;
+        if (r.previa) nodo.classList.add('alto');
+        medio.src = `${r.previa || r.archivo}#t=0.1`; // en iPhone hace que se vea el primer fotograma
+        if (r.previa && !WEB.calma) mueveSolo.observe(medio);
       } else {
         medio.loading = 'lazy'; medio.decoding = 'async'; medio.alt = r.alt || r.pie || ''; medio.src = r.archivo;
       }
@@ -106,7 +126,7 @@
     const r = visibles[i];
     const medio = crea(r.tipo === 'video' ? 'video' : 'img');
     if (r.tipo === 'video') {
-      medio.controls = true; medio.playsInline = true;
+      medio.controls = true; medio.playsInline = true; medio.autoplay = true;
       medio.addEventListener('play', () => $('audio').pause());
     } else medio.alt = r.alt || r.pie || '';
     medio.src = r.archivo;

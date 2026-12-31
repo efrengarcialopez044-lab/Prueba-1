@@ -22,8 +22,10 @@ body[data-tono=cartulina]{--fondo:var(--cartulina);--color:var(--crema)}
 body[data-tono=madera]{--fondo:var(--madera);--color:var(--crema)}
 body[data-tono=papel]{--fondo:var(--papel);--color:var(--tinta)}
 body[data-tono=kraft]{--fondo:var(--kraft);--color:var(--tinta)}
+body[data-tono=apagado]{--fondo:#15161a;--color:#c3c1bd}
+body[data-tono=navidad]{--fondo:#13231b;--color:var(--crema)}
 html.cerrado,html:has(dialog[open]){overflow:hidden}
-section{position:relative}
+section{position:relative;overflow-x:clip}
 section:focus{outline:none}
 p{text-wrap:pretty}
 h1,h2,h3{font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}

@@ -20,6 +20,7 @@
 <script src="js/cosas.js" defer></script>
 </head>
 <body data-tono="noche">
+<div class="nieve" aria-hidden="true"></div>
 
 <main>
   <!-- ───────────── Introducción ───────────── -->
@@ -34,46 +35,60 @@
 
   <!-- ───────────── Nuestra historia ───────────── -->
   <section id="historia" class="historia" data-tono="papel" data-capitulo="Nuestra historia" tabindex="-1">
-    <svg class="hilos" aria-hidden="true"><path class="hilo hilo--a"/><path class="hilo hilo--b"/></svg>
+    <svg class="hilos" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo-ambar"><stop stop-color="#ffd591" stop-opacity=".75"/><stop offset=".35" stop-color="#f0a53a" stop-opacity=".25"/><stop offset="1" stop-color="#f0a53a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo-rojo"><stop stop-color="#ff8a62" stop-opacity=".7"/><stop offset=".35" stop-color="#d4351f" stop-opacity=".28"/><stop offset="1" stop-color="#d4351f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path class="hilo hilo--a"/><path class="hilo hilo--b"/><g id="luces"></g>
+    </svg>
     <h2 class="titulo">Nuestra historia</h2>
 
     <article class="etapa etapa--lejos" data-hilos="lejos" data-foto="mundial">
       <h3>La final del Mundial</h3>
-      <p>Jugaba España y yo te vi a ti. Fue la primera vez.</p>
+      <p>Te vi por primera vez ahí, sola, sentada como una NPC.</p>
+      <p>Me gustó reírme de ti.</p>
     </article>
 
-    <article class="etapa" data-hilos="roza" data-foto="pineira">
+    <article class="etapa etapa--lejos" data-hilos="cruza" data-foto="pineira">
       <h3>Piñeira</h3>
-      <p>Aquí hablé contigo por primera vez. Y me di cuenta de cómo conectábamos.</p>
+      <p>Cada uno iba por su camino, con personas distintas, pero...</p>
     </article>
 
-    <article class="etapa" data-hilos="trenza" data-foto="agosto">
-      <h3>Agosto</h3>
-      <p>Empezamos a hablar. Cada conversación contigo se me hacía corta y todo fluía distinto, más fácil, más bonito.</p>
-      <p>Y empezamos a tener lo nuestro: la llamada de tu madre, el aspersor y mi sudadera rosa.</p>
+    <article class="etapa etapa--agosto" data-hilos="calendario" data-foto="agosto">
+      <div class="calendario" id="calendario" aria-hidden="true">
+        <p class="calendario__mes"><b>Agosto</b> 2026</p>
+        <div class="calendario__dias"><b>L</b><b>M</b><b>X</b><b>J</b><b>V</b><b>S</b><b>D</b><i></i><i></i><i></i><i></i><i></i><span>1</span><span>2</span><span class=dia3>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div>
+        <svg class="calendario__tinta"><path id="trazo"/></svg>
+        <img class="boli" id="boli" src="recursos/boli.webp" alt="" width="900" height="900" loading="lazy">
+      </div>
+      <div class="agosto__texto">
+        <h3>3 de agosto</h3>
+        <p>Empezamos a hablar, y es algo que siempre llevaré. Porque es lo que hizo que lo que sea que hay entre los dos exista.</p>
+      </div>
     </article>
 
-    <article class="etapa etapa--lejos etapa--silencio" data-hilos="lejos">
-      <p>Después nos distanciamos.</p>
-      <p>Un tiempo sin contacto.</p>
-      <p>Pero pensándonos.</p>
+    <article class="etapa etapa--lejos etapa--silencio" data-hilos="lejos" data-tono="apagado">
+      <p>Vinieron meses malos.</p>
+      <p>En octubre dejamos de hablar.</p>
+      <p>Pero yo seguía pensándote.</p>
     </article>
 
-    <article class="etapa" data-hilos="casi" data-foto="noviembre">
-      <h3>Noviembre</h3>
-      <p>Volvimos a hablar. Y por cosas, lo dejamos.</p>
+    <article class="etapa etapa--casi" data-hilos="casi" data-foto="noviembre" data-tono="apagado">
+      <p>En noviembre volvimos a hablar.</p>
+      <p>Pero, por x motivos, quedó en nada.</p>
     </article>
 
-    <article class="etapa" data-hilos="juntos" data-foto="diciembre">
-      <h3>Diciembre</h3>
-      <p>A finales de mes volvimos a hablar, justo para acabar el año. Ya lo dicen: hay que volver a casa por Navidad.</p>
+    <article class="etapa etapa--navidad" data-hilos="navidad" data-foto="navidad" data-hueco="El reencuentro" data-tono="navidad">
+      <h3>Navidad</h3>
+      <p>Dicen que por Navidad se vuelve a casa, y en este caso así fue.</p>
+      <p>Nos volvimos a encontrar y la historia sigue.</p>
     </article>
-
-    <p class="etapa etapa--siempre" data-hilos="trenza">Siempre nos buscamos el uno al otro.</p>
   </section>
 
   <!-- ───────────── Nuestros recuerdos ───────────── -->
   <section id="recuerdos" class="recuerdos" data-tono="cartulina" data-capitulo="Nuestros recuerdos" tabindex="-1">
+    <figure class="apertura"><img src="fotos/retro.webp" width="1200" height="1600" alt="Los dos riéndose, en una foto movida" loading="lazy"><figcaption>Siempre nos buscamos el uno al otro.</figcaption></figure>
     <h2 class="titulo">Nuestros recuerdos</h2>
     <div class="album" id="album" tabindex="0" role="region" aria-label="Álbum de fotos. Desliza para pasar las páginas"></div>
     <div class="album__mandos">
@@ -124,10 +139,8 @@
       </article>
 
       <article class="cosa cosa--aspersor">
-        <img id="cabezal" src="recursos/aspersor.webp" width="1400" height="700" alt="Un aspersor en mitad del césped" loading="lazy">
-        <h3>El aspersor</h3>
-        <p id="aspersor-texto" aria-live="polite">Me empapó entero. Por tu culpa.</p>
-        <button type="button" class="boton boton--oscuro" id="aspersor">Ponte tú delante</button>
+        <img id="cabezal" src="recursos/aspersor.webp" width="1400" height="700" alt="Un aspersor echando agua en mitad del césped" loading="lazy">
+        <h3>¿A qué te recuerda?</h3>
       </article>
 
       <article class="cosa cosa--llamada">
@@ -142,19 +155,6 @@
         <div>
           <h3>Aquella llamada</h3>
           <p>El primer día que nos fuimos los dos.</p>
-        </div>
-      </article>
-
-      <article class="cosa cosa--rimel">
-        <div class="sudadera">
-          <img src="recursos/sudadera.webp" width="1462" height="1169" alt="Una sudadera rosa con una mancha pequeñita de rímel encima del logo" loading="lazy">
-          <canvas id="rimel" aria-hidden="true"></canvas>
-        </div>
-        <div>
-          <h3>Rímel waterproof</h3>
-          <p>O lo que sea. Mi Blue Banana rosa todavía se acuerda. Pasa el dedo, que práctica ya tienes.</p>
-          <button type="button" class="enlace" id="lavar">Meterla en la lavadora</button>
-          <p id="lavar-texto" aria-live="polite"></p>
         </div>
       </article>
 
@@ -182,20 +182,29 @@
     </div>
   </section>
 
-  <!-- ───────────── 25 de enero ───────────── -->
-  <section id="enero" class="enero" data-tono="noche" data-capitulo="25 de enero" tabindex="-1">
-    <div class="velado velado--final" aria-hidden="true"></div>
-    <p class="enero__arranque">Y pensar que todo empezó en agosto...</p>
-    <div class="enero__texto">
-      <p>Bueno, en agosto empezamos a hablar. Yo ya te había visto antes, en la final del Mundial.</p>
-      <p>Hoy cumples años, y yo quería regalarte algo que no estuviera en ninguna tienda. Así que he juntado lo nuestro: la carta, las fotos, las bromas y hasta el aspersor. Lo he puesto todo aquí para que vuelvas cuando te apetezca.</p>
-      <p>No ha sido una historia perfecta, ya lo sabemos los dos. Lo hemos dejado, hemos vuelto y, aun así, aquí estamos. Será que siempre nos buscamos.</p>
-      <p>Te deseo un año con pocas mudanzas, con un rímel que sea waterproof de verdad y con tu madre dejándote salir. Lo del aspersor me lo sigues debiendo.</p>
-      <p>Gracias por aguantarme, que sé que tiene mérito. Aunque también te digo que te ha tocado el mejor.</p>
-      <p>Nos quedan muchos momentos por vivir, y ojalá este año me toque vivir unos cuantos contigo.</p>
+  <!-- ───────────── La despedida ───────────── -->
+  <section id="despedida" class="despedida" data-tono="papel" data-capitulo="La despedida" tabindex="-1">
+    <h2 class="titulo">La despedida</h2>
+    <div class="sudadera">
+      <img src="recursos/sudadera.webp" width="1462" height="1169" alt="Mi sudadera rosa, con una mancha pequeñita encima del logo" loading="lazy">
+      <canvas id="rimel" aria-hidden="true"></canvas>
     </div>
-    <div class="enero__final">
-      <h2>Feliz cumpleaños, niña&nbsp;fresa.</h2>
+    <button type="button" class="boton boton--oscuro" id="manchar">Mánchala un poco más de lo que está</button>
+  </section>
+
+  <section id="final" class="final" data-tono="noche" tabindex="-1">
+    <div class="velado velado--final" aria-hidden="true"></div>
+    <p class="final__arranque">Y pensar que todo empezó en agosto...</p>
+    <div class="final__texto">
+      <p>Bueno, en agosto empezamos a hablar. Yo ya te había visto antes, en la final del Mundial.</p>
+      <p>Ahora te vas a Madrid y no quería despedirme con un adiós y ya está. Así que he juntado aquí lo nuestro: la carta, las fotos, las bromas y hasta el aspersor. Para que lo abras cuando te apetezca.</p>
+      <p>No ha sido una historia perfecta, ya lo sabemos los dos. Lo hemos dejado, hemos vuelto y, aun así, aquí estamos.</p>
+      <p>Te deseo pocas mudanzas, un rímel que sea waterproof de verdad y que tu madre te deje salir. Lo del aspersor me lo sigues debiendo.</p>
+      <p>Gracias por aguantarme, que sé que tiene mérito. Aunque también te digo que te ha tocado el mejor.</p>
+      <p>Y ahora vuelven los 500 kilómetros. No pasa nada: ya has visto que tengo avión.</p>
+    </div>
+    <div class="final__cierre">
+      <h2>Buen viaje, niña&nbsp;fresa.</h2>
       <p>Te quiero mucho.</p>
       <p class="firma">Efrén.</p>
     </div>

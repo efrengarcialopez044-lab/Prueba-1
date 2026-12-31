@@ -1,39 +1,40 @@
-/* Pequeñas cosas: aspersor, llamada, rímel, mudanza y «lo soy» */
+/* Pequeñas cosas (aspersor, llamada, mudanza y «lo soy») y la sudadera de la despedida */
 (() => {
   const { $, calma, espera } = WEB;
   const azar = (a, b) => a + Math.random() * (b - a);
 
-  /* ── Aspersor: moja la pantalla entera ── */
+  /* ── Aspersor: riega mientras se ve y salpica la pantalla ── */
   const lienzo = $('agua');
   const c = lienzo.getContext('2d');
   const BOQUILLA = 0.24; // altura de la boquilla en la foto del aspersor
-  let chorro = [], gotas = [], hasta = 0, activo = false, antes = 0;
+  let chorro = [], gotas = [], riega = false, salpica = 0, activo = false, antes = 0;
 
-  $('aspersor').addEventListener('click', () => {
-    $('aspersor-texto').textContent = 'Pues así mismo me quedé yo.';
-    $('aspersor').textContent = 'Otra vez';
-    if (calma) return;
+  if (!calma) new IntersectionObserver(([e]) => {
+    riega = e.isIntersecting;
+    if (!riega || activo) return;
     const dpr = Math.min(devicePixelRatio, 2);
     lienzo.width = innerWidth * dpr;
     lienzo.height = innerHeight * dpr;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    hasta = performance.now() + 2600;
-    if (!activo) { activo = true; antes = performance.now(); requestAnimationFrame(llueve); }
-  });
+    activo = true;
+    antes = performance.now();
+    salpica = antes + 2600;
+    requestAnimationFrame(llueve);
+  }, { threshold: 0.35 }).observe($('cabezal'));
 
   function llueve(t) {
     const dt = Math.min(0.04, (t - antes) / 1000);
     antes = t;
     c.clearRect(0, 0, innerWidth, innerHeight);
-    if (t < hasta) {
+    if (riega) {
       const r = $('cabezal').getBoundingClientRect();
       const giro = Math.sin(t / 260) * 0.75;
       for (let i = 0; i < 9; i++) {
         const ang = -Math.PI / 2 + giro + azar(-0.13, 0.13);
-        const v = azar(560, 1050);
+        const v = azar(420, 860);
         chorro.push({ x: r.left + r.width / 2, y: r.top + r.height * BOQUILLA, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: azar(1, 2.6) });
       }
-      if (gotas.length < 150) for (let i = 0; i < 2; i++) {
+      if (t < salpica && gotas.length < 110) for (let i = 0; i < 2; i++) {
         gotas.push({ x: azar(0, innerWidth), y: azar(-20, innerHeight * 0.95), r: azar(3, 11), v: 0, espera: azar(0.3, 3), vida: azar(3, 5.5) });
       }
     }
@@ -68,7 +69,7 @@
       c.beginPath(); c.arc(g.x - g.r * 0.35, g.y - g.r * 0.4, g.r * 0.17, 0, 7); c.fill();
     }
     gotas = gotas.filter((g) => g.vida > 0 && g.y < innerHeight + 30);
-    if (t < hasta || chorro.length || gotas.length) requestAnimationFrame(llueve);
+    if (riega || chorro.length || gotas.length) requestAnimationFrame(llueve);
     else { activo = false; c.clearRect(0, 0, innerWidth, innerHeight); }
   }
 
@@ -95,7 +96,7 @@
     estado.textContent = 'Que no ibas a salir más. Menos mal que no fue así, hubiese sido una ruina.';
   });
 
-  /* ── El rímel ── */
+  /* ── La sudadera ── */
   const tela = $('rimel');
   const r = tela.getContext('2d');
   function mancha(x, y, x2 = x, y2 = y, fina = 1) {
@@ -129,12 +130,26 @@
   tela.addEventListener('pointerdown', (e) => { ultimo = donde(e); mancha(...ultimo, ultimo[0] + 9, ultimo[1] + 3); });
   tela.addEventListener('pointermove', (e) => { if (!ultimo) return; const p = donde(e); mancha(...ultimo, ...p); ultimo = p; });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => tela.addEventListener(n, () => { ultimo = null; }));
-  $('lavar').addEventListener('click', async () => {
-    const giro = tela.parentElement.animate(
-      [{ transform: 'none' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'none' }],
-      { duration: calma ? 1 : 420, iterations: 3 });
-    await giro.finished;
-    $('lavar-texto').textContent = 'Nada, no sale. Waterproof de verdad.';
+
+  // Cada toque, otro restregón: empieza cerca de la mancha y va bajando por el pecho
+  const SITIOS = [[0.6, 0.25], [0.43, 0.31], [0.55, 0.42], [0.36, 0.5], [0.62, 0.56], [0.47, 0.66], [0.39, 0.38], [0.58, 0.72]];
+  let restregones = 0;
+  $('manchar').addEventListener('click', () => {
+    const [sx, sy] = SITIOS[restregones++ % SITIOS.length];
+    const w = tela.clientWidth, h = tela.clientHeight;
+    const x = w * (sx + azar(-0.03, 0.03)), y = h * (sy + azar(-0.03, 0.03));
+    const ang = azar(-1.9, 1.1), largo = w * azar(0.05, 0.12), grueso = azar(1, 1.7);
+    const punto = (v) => [x + Math.cos(ang) * largo * v, y + Math.sin(ang) * largo * v + Math.sin(v * 5) * w * 0.008];
+    let n = 0;
+    const pasos = calma ? 1 : 16;
+    (function frota() {
+      mancha(...punto(n / pasos), ...punto((n + 1) / pasos), grueso * (1 - 0.55 * (n / pasos)));
+      if (++n < pasos) return requestAnimationFrame(frota);
+      for (let i = 0; i < 3; i++) { // motitas sueltas alrededor
+        const px = x + azar(-0.07, 0.12) * w, py = y + azar(-0.09, 0.09) * h;
+        mancha(px, py, px + azar(-3, 3), py + azar(-3, 3), azar(0.2, 0.45));
+      }
+    })();
   });
 
   /* ── La mudanza ── */

@@ -15,13 +15,13 @@ window.CONTENIDO = {
     llegada: "Monforte"
   },
 
-  // Una foto opcional junto a cada momento de la historia: "fotos/pineira.jpg"
+  // Una foto junto a cada momento de la historia. Vacía = sin foto
   historia: {
     mundial: "",
     pineira: "",
-    agosto: "",
+    agosto: "fotos/risas.webp",
     noviembre: "",
-    diciembre: ""
+    navidad: ""      // ← el reencuentro: "fotos/reencuentro.jpg"
   },
 
   // Música opcional. Mete el archivo en /musica. Nunca suena sola.
@@ -32,30 +32,37 @@ window.CONTENIDO = {
 
   /* El álbum. Cada bloque es una página, con 1, 2 o 3 recuerdos.
        archivo → "fotos/playa.jpg" o "videos/risa.mp4"
-       tipo    → "foto" (Polaroid), "captura" (conversación) o "video"
+       tipo    → "foto" (Polaroid), "tira" (fotomatón), "captura" (conversación) o "video"
+       previa  → solo vídeos: versión corta y sin sonido que se mueve en la página (opcional)
        pie     → lo que va escrito a mano debajo
        fecha   → solo si la sabes. Si no, déjala vacía
        alt     → qué se ve en la imagen, por si no carga
        hueco   → recordatorio para ti; ella nunca lo ve                  */
   album: [
     { recuerdos: [
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Vuestra foto favorita" }
+      { archivo: "fotos/tira.webp", tipo: "tira", pie: "", fecha: "", alt: "Tira de cuatro fotos de los dos, del 3 de agosto de 2026" },
+      { archivo: "fotos/abrazo.webp", tipo: "foto", pie: "", fecha: "", alt: "Ella mira a la cámara mientras le abraza" }
     ]},
     { recuerdos: [
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Una foto de agosto" },
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Otra de los primeros días" }
+      { archivo: "videos/noche-1.mp4", previa: "videos/noche-1-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos de noche mirando a la cámara" },
+      { archivo: "videos/noche-2.mp4", previa: "videos/noche-2-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos de noche, riéndose" }
     ]},
     { recuerdos: [
-      { archivo: "", tipo: "captura", pie: "", fecha: "", alt: "", hueco: "Captura de una conversación" },
-      { archivo: "", tipo: "captura", pie: "", fecha: "", alt: "", hueco: "Otra captura" }
+      { archivo: "fotos/movida.webp", tipo: "foto", pie: "", fecha: "", alt: "Los dos riéndose, en una foto movida" }
     ]},
     { recuerdos: [
-      { archivo: "", tipo: "video", pie: "", fecha: "", alt: "", hueco: "Un vídeo" }
+      { archivo: "videos/noche-3.mp4", previa: "videos/noche-3-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos con la cabeza apoyada" },
+      { archivo: "videos/noche-4.mp4", previa: "videos/noche-4-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos haciendo gestos a la cámara" },
+      { archivo: "videos/noche-5.mp4", previa: "videos/noche-5-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos de noche" }
     ]},
     { recuerdos: [
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "El reencuentro de diciembre" },
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Una foto cualquiera" },
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Una en la que salga riéndose" }
+      { archivo: "videos/otra-noche.mp4", previa: "videos/otra-noche-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos otra noche, con el pelo suelto" }
+    ]},
+    // ↓ El reencuentro: pon aquí las fotos nuevas
+    { recuerdos: [
+      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "El reencuentro" },
+      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Otra del reencuentro" },
+      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Y otra" }
     ]}
   ]
 };
