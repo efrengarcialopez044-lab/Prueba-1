@@ -1,0 +1,155 @@
+/* Pequeñas cosas: aspersor, llamada, rímel, mudanza y «lo soy» */
+(() => {
+  const { $, calma, espera } = WEB;
+  const azar = (a, b) => a + Math.random() * (b - a);
+
+  /* ── Aspersor: moja la pantalla entera ── */
+  const lienzo = $('agua');
+  const c = lienzo.getContext('2d');
+  const BOQUILLA = 0.24; // altura de la boquilla en la foto del aspersor
+  let chorro = [], gotas = [], hasta = 0, activo = false, antes = 0;
+
+  $('aspersor').addEventListener('click', () => {
+    $('aspersor-texto').textContent = 'Pues así mismo me quedé yo.';
+    $('aspersor').textContent = 'Otra vez';
+    if (calma) return;
+    const dpr = Math.min(devicePixelRatio, 2);
+    lienzo.width = innerWidth * dpr;
+    lienzo.height = innerHeight * dpr;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    hasta = performance.now() + 2600;
+    if (!activo) { activo = true; antes = performance.now(); requestAnimationFrame(llueve); }
+  });
+
+  function llueve(t) {
+    const dt = Math.min(0.04, (t - antes) / 1000);
+    antes = t;
+    c.clearRect(0, 0, innerWidth, innerHeight);
+    if (t < hasta) {
+      const r = $('cabezal').getBoundingClientRect();
+      const giro = Math.sin(t / 260) * 0.75;
+      for (let i = 0; i < 9; i++) {
+        const ang = -Math.PI / 2 + giro + azar(-0.13, 0.13);
+        const v = azar(560, 1050);
+        chorro.push({ x: r.left + r.width / 2, y: r.top + r.height * BOQUILLA, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: azar(1, 2.6) });
+      }
+      if (gotas.length < 150) for (let i = 0; i < 2; i++) {
+        gotas.push({ x: azar(0, innerWidth), y: azar(-20, innerHeight * 0.95), r: azar(3, 11), v: 0, espera: azar(0.3, 3), vida: azar(3, 5.5) });
+      }
+    }
+
+    c.strokeStyle = 'rgba(255,252,244,.75)';
+    c.lineCap = 'round';
+    for (const p of chorro) {
+      p.vy += 1100 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      c.lineWidth = p.r;
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 0.014, p.y - p.vy * 0.014); c.stroke();
+    }
+    chorro = chorro.filter((p) => p.y < innerHeight + 30);
+
+    for (const g of gotas) {
+      g.vida -= dt; g.espera -= dt;
+      if (g.espera < 0 && g.r > 5) { g.v = Math.min(g.v + 260 * dt, 330); g.y += g.v * dt; g.x += Math.sin(g.y / 23) * 0.35; }
+      const alfa = Math.min(1, g.vida / 0.8);
+      const estira = 1 + g.v / 420;
+      if (g.v > 20) {
+        const largo = Math.min(90, g.v * 0.35);
+        const e = c.createLinearGradient(0, g.y - largo, 0, g.y);
+        e.addColorStop(0, 'rgba(255,255,255,0)'); e.addColorStop(1, `rgba(255,255,255,${0.2 * alfa})`);
+        c.fillStyle = e; c.fillRect(g.x - g.r * 0.5, g.y - largo, g.r, largo);
+      }
+      const luz = c.createRadialGradient(g.x, g.y + g.r * 0.4, 0, g.x, g.y, g.r * 1.15);
+      luz.addColorStop(0, `rgba(255,255,255,${0.42 * alfa})`);
+      luz.addColorStop(0.7, `rgba(255,255,255,${0.1 * alfa})`);
+      luz.addColorStop(1, `rgba(60,36,16,${0.4 * alfa})`);
+      c.fillStyle = luz;
+      c.beginPath(); c.ellipse(g.x, g.y, g.r, g.r * estira, 0, 0, 7); c.fill();
+      c.fillStyle = `rgba(255,255,255,${0.9 * alfa})`;
+      c.beginPath(); c.arc(g.x - g.r * 0.35, g.y - g.r * 0.4, g.r * 0.17, 0, 7); c.fill();
+    }
+    gotas = gotas.filter((g) => g.vida > 0 && g.y < innerHeight + 30);
+    if (t < hasta || chorro.length || gotas.length) requestAnimationFrame(llueve);
+    else { activo = false; c.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* ── La llamada ── */
+  const movil = $('movil');
+  new IntersectionObserver(([e], ojo) => {
+    if (e.isIntersecting) { movil.classList.add('suena'); ojo.disconnect(); }
+  }, { threshold: 0.6 }).observe(movil);
+  $('llamada-botones').addEventListener('click', async (e) => {
+    const que = e.target.dataset.llamada;
+    if (!que) return;
+    movil.classList.remove('suena');
+    const estado = $('llamada-estado');
+    if (que === 'colgar') {
+      estado.textContent = 'Ni se te ocurra colgarle.';
+      void movil.offsetWidth;
+      movil.classList.add('suena');
+      return;
+    }
+    $('llamada-botones').hidden = true;
+    $('llamada-botones').style.display = 'none';
+    estado.textContent = 'Que no ibas a salir más.';
+    await espera(2600);
+    estado.textContent = 'Que no ibas a salir más. Menos mal que no fue así, hubiese sido una ruina.';
+  });
+
+  /* ── El rímel ── */
+  const tela = $('rimel');
+  const r = tela.getContext('2d');
+  function mancha(x, y, x2 = x, y2 = y, fina = 1) {
+    const pasos = Math.max(1, Math.hypot(x2 - x, y2 - y) / (3 * fina));
+    for (let i = 0; i < pasos; i++) {
+      const px = x + ((x2 - x) * i) / pasos + azar(-2, 2) * fina;
+      const py = y + ((y2 - y) * i) / pasos + azar(-2, 2) * fina;
+      const radio = azar(0.008, 0.021) * tela.clientWidth * fina;
+      const g = r.createRadialGradient(px, py, 0, px, py, radio);
+      g.addColorStop(0, 'rgba(24,15,12,.3)'); g.addColorStop(1, 'rgba(24,15,12,0)');
+      r.fillStyle = g; r.fillRect(px - radio, py - radio, radio * 2, radio * 2);
+    }
+  }
+  // La mancha original: pequeñita, justo encima del logo
+  function original() {
+    const w = tela.clientWidth, h = tela.clientHeight;
+    mancha(w * 0.602, h * 0.19, w * 0.628, h * 0.195, 0.45);
+    mancha(w * 0.614, h * 0.192, w * 0.617, h * 0.208, 0.4);
+  }
+  let ancho = 0;
+  new ResizeObserver(() => {
+    if (tela.clientWidth === ancho) return;
+    ancho = tela.clientWidth;
+    const dpr = Math.min(devicePixelRatio, 2);
+    tela.width = ancho * dpr; tela.height = tela.clientHeight * dpr;
+    r.setTransform(dpr, 0, 0, dpr, 0, 0);
+    original();
+  }).observe(tela);
+  let ultimo = null;
+  const donde = (e) => { const b = tela.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  tela.addEventListener('pointerdown', (e) => { ultimo = donde(e); mancha(...ultimo, ultimo[0] + 9, ultimo[1] + 3); });
+  tela.addEventListener('pointermove', (e) => { if (!ultimo) return; const p = donde(e); mancha(...ultimo, ...p); ultimo = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => tela.addEventListener(n, () => { ultimo = null; }));
+  $('lavar').addEventListener('click', async () => {
+    const giro = tela.parentElement.animate(
+      [{ transform: 'none' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'none' }],
+      { duration: calma ? 1 : 420, iterations: 3 });
+    await giro.finished;
+    $('lavar-texto').textContent = 'Nada, no sale. Waterproof de verdad.';
+  });
+
+  /* ── La mudanza ── */
+  $('caja').addEventListener('click', () => {
+    $('caja').setAttribute('aria-expanded', String($('caja').getAttribute('aria-expanded') !== 'true'));
+  });
+
+  /* ── Lo soy ── */
+  let veces = 1;
+  $('mejor').addEventListener('click', () => {
+    veces++;
+    if (veces < 7) $('mejor-lista').textContent += ' Lo soy.';
+    else {
+      $('mejor-lista').textContent += ' Bueno, esa conversación la dejamos para otro día.';
+      $('mejor').hidden = true;
+    }
+  });
+})();
