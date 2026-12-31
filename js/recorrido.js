@@ -116,5 +116,31 @@
       else boton.hidden = true;
     });
   }
+
+  /* ── Nuestra canción: el disco del final ── */
+  const { cancion } = CONTENIDO;
+  if (cancion.archivo) {
+    const tema = new Audio();
+    const disco = $('disco');
+    tema.preload = 'none';
+    tema.src = cancion.archivo;
+    $('cancion').hidden = false;
+    if (cancion.titulo) { $('cancion-titulo').textContent = cancion.titulo; $('cancion-titulo').hidden = false; }
+    const alPrincipio = () => { tema.currentTime = cancion.desde; };
+    tema.addEventListener('loadedmetadata', alPrincipio, { once: true });
+    disco.addEventListener('click', () => {
+      if (tema.paused) { $('audio').pause(); tema.play().catch(() => {}); } else tema.pause();
+    });
+    const gira = () => {
+      disco.setAttribute('aria-pressed', String(!tema.paused));
+      $('cancion-accion').textContent = tema.paused ? 'Toca el disco' : 'Tócalo para pararla';
+    };
+    tema.addEventListener('play', gira);
+    tema.addEventListener('pause', gira);
+    tema.addEventListener('ended', alPrincipio);
+    tema.addEventListener('error', () => { $('cancion').hidden = true; });
+    document.addEventListener('play', (e) => { if (!e.target.muted) tema.pause(); }, true);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) tema.pause(); });
+  }
   pide();
 })();

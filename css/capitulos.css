@@ -248,5 +248,17 @@ body[data-tono=navidad] .nieve::before,body[data-tono=navidad] .nieve::after{ani
 .final__cierre{position:relative;margin-top:36svh;min-height:70svh}
 .final__cierre h2{font-size:clamp(3.700rem,15vw,12.500rem);line-height:.92;letter-spacing:-.03em;margin-bottom:.55em}
 .final__cierre .firma{font-size:2.700em;margin-top:.25em}
+.cancion{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:1.8rem 2.4rem;margin:4rem 0 5rem}
+.cancion[hidden]{display:none}
+.cancion h3{font-size:clamp(2rem,7vw,3.200rem);line-height:1.05}
+.cancion__accion{opacity:.75;margin-top:.5em}
+.disco{position:relative;width:min(62vw,280px);aspect-ratio:1;border-radius:50%;flex:none}
+.disco__vinilo{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgb(255 240 215/.16) 13%,transparent 19% 50%,rgb(255 240 215/.12) 63%,transparent 70%),repeating-radial-gradient(circle,#14100d 0 1.500px,#241c17 2px 3px);box-shadow:0 24px 44px rgb(0 0 0/.5);animation:gira 1.800s linear infinite paused}
+.disco__vinilo i{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#14100d 0 7%,transparent 8%),linear-gradient(#dfa03a 0 38%,#efe3cc 38%)}
+.disco__aguja{position:absolute;right:-4%;top:-4%;width:4px;height:56%;border-radius:2px;background:linear-gradient(#d8c8ac,#97866b);transform-origin:50% 0;transform:rotate(8deg);transition:transform .6s ease;box-shadow:0 0 0 1px rgb(0 0 0/.25)}
+.disco__aguja::after{content:"";position:absolute;left:-4px;bottom:-4px;width:12px;height:20px;border-radius:2px;background:#efe3cc}
+.disco[aria-pressed=true] .disco__vinilo{animation-play-state:running}
+.disco[aria-pressed=true] .disco__aguja{transform:rotate(27deg)}
+@keyframes gira{to{transform:rotate(1turn)}}
 .final .enlace{position:relative;margin-top:3em;display:block}
 .velado--final{inset:auto 0 0;height:130svh;mask-image:linear-gradient(transparent,#000 55%);-webkit-mask-image:linear-gradient(transparent,#000 55%);opacity:.8}

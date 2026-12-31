@@ -30,6 +30,14 @@ window.CONTENIDO = {
     titulo: ""     // "Título, de quien sea"
   },
 
+  // Vuestra canción: un disco al final de la web. Suena solo al tocarlo.
+  // Sin archivo, el disco no aparece.
+  cancion: {
+    archivo: "",   // "musica/dale.mp3"
+    titulo: "",    // "Título, de quien sea"
+    desde: 0       // segundo en el que empieza vuestra parte
+  },
+
   /* El álbum. Cada bloque es una página, con 1, 2 o 3 recuerdos.
        archivo → "fotos/playa.jpg" o "videos/risa.mp4"
        tipo    → "foto" (Polaroid), "tira" (fotomatón), "captura" (conversación) o "video"
