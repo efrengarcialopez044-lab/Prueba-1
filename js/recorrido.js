@@ -139,13 +139,14 @@
     const conArchivo = () => {
       const pista = new Audio();
       const alPrincipio = () => { pista.currentTime = cancion.desde; };
-      pista.preload = 'metadata';
+      pista.preload = 'none'; // se descarga al acercarse, no al entrar
       pista.src = cancion.archivo;
       pista.addEventListener('loadedmetadata', alPrincipio, { once: true });
       pista.addEventListener('play', () => { clearTimeout(aviso); pinta(true); });
       pista.addEventListener('pause', () => pinta(false));
       pista.addEventListener('ended', alPrincipio);
       pista.addEventListener('error', () => { tema = null; if (cancion.soundcloud) vigila(); else $('cancion').hidden = true; });
+      new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); pista.preload = 'auto'; } }, { rootMargin: '200% 0px' }).observe($('cancion'));
       tema = { play: () => pista.play().catch(() => {}), pause: () => pista.pause(), setVolume: () => {} };
     };
     const pon = () => {

@@ -262,5 +262,8 @@ body[data-tono=navidad] .nieve::before,body[data-tono=navidad] .nieve::after{ani
 .disco[aria-pressed=true] .disco__vinilo{animation-play-state:running}
 .disco[aria-pressed=true] .disco__aguja{transform:rotate(27deg)}
 @keyframes gira{to{transform:rotate(1turn)}}
+.despide{position:relative;margin:26svh 0 14svh;max-width:15em;font-size:clamp(2rem,7.500vw,3.600rem);line-height:1.15}
+.despide .firma{font-size:1.05em;margin-top:.7em}
+.despide__c{font-size:.7em;white-space:nowrap}
 .final .enlace{position:relative;margin-top:3em;display:block}
 .velado--final{inset:auto 0 0;height:130svh;mask-image:linear-gradient(transparent,#000 55%);-webkit-mask-image:linear-gradient(transparent,#000 55%);opacity:.8}

@@ -35,6 +35,7 @@
   const visibles = [];
   // Los vídeos con versión corta se mueven en la página, sin sonido, solo mientras se ven
   const mueveSolo = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => {
+    target.dataset.toca = isIntersecting ? '1' : '';
     if (isIntersecting) target.play().catch(() => {}); else target.pause();
   }), { threshold: 0.4 });
   const paginas = CONTENIDO.album
@@ -63,7 +64,7 @@
         medio.muted = true; medio.playsInline = true; medio.preload = 'metadata';
         medio.loop = true;
         if (r.previa) nodo.classList.add('alto');
-        medio.src = `${r.previa || r.archivo}#t=0.1`; // en iPhone hace que se vea el primer fotograma
+        medio.dataset.src = `${r.previa || r.archivo}#t=0.1`; // en iPhone hace que se vea el primer fotograma
         if (r.previa && !WEB.calma) mueveSolo.observe(medio);
       } else {
         medio.loading = 'lazy'; medio.decoding = 'async'; medio.alt = r.alt || r.pie || ''; medio.src = r.archivo;
@@ -95,6 +96,13 @@
   }
 
   if (!paginas.length) { $('recuerdos').hidden = true; return; }
+
+  // Los vídeos se descargan al acercarse al álbum, no al entrar
+  new IntersectionObserver(([e], ojo) => {
+    if (!e.isIntersecting) return;
+    ojo.disconnect();
+    album.querySelectorAll('video').forEach((v) => { v.src = v.dataset.src; if (v.dataset.toca) v.play().catch(() => {}); });
+  }, { rootMargin: '150% 0px' }).observe(album);
 
   /* ── Pasar páginas ── */
   const hojas = [...album.children];
