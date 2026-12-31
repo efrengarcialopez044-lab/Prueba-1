@@ -191,8 +191,6 @@ body[data-tono=navidad] .nieve::before,body[data-tono=navidad] .nieve::after{ani
 .cosas__mesa{display:grid;gap:clamp(76px,13svh,130px) 5vw;padding-inline:var(--margen);align-items:center}
 .cosa h3{font-size:clamp(2rem,6vw,3.1rem);margin-bottom:.35em}
 .cosa .boton,.cosa .enlace{margin-top:1.1em}
-.cosa--definicion h3{font-size:clamp(3.2rem,14vw,7rem)}
-.cosa--definicion p{max-width:26em}
 .cosa--aspersor img{display:block;width:calc(100% + 2*var(--margen));max-width:none;height:auto;margin:0 calc(-1*var(--margen)) 1.4rem}
 .cosa--llamada{display:grid;gap:1.8rem}
 .movil{width:min(100%,300px);aspect-ratio:9/14;border-radius:38px;background:linear-gradient(#4b3524,#1c120c);color:var(--crema);padding:52px 22px 28px;display:flex;flex-direction:column;text-align:center;box-shadow:0 0 0 7px #0f0906,0 26px 44px rgb(50 28 12/.4)}
@@ -222,7 +220,7 @@ body[data-tono=navidad] .nieve::before,body[data-tono=navidad] .nieve::after{ani
 .mejor__lista{font-family:var(--mano);margin-top:.8em;font-size:1.25em}
 @media(min-width:900px){
   .cosas__mesa{grid-template-columns:repeat(12,1fr)}
-  .cosa--definicion{grid-column:1/9}.cosa--aspersor{grid-column:1/6}
+  .cosa--aspersor{grid-column:1/6}
   .movil{width:270px}
   .cosa--llamada{grid-column:7/13;grid-template-columns:auto 1fr;align-items:end}
   .cosa--mudanza{grid-column:1/6}.cosa--charla{grid-column:8/13}.cosa--mejor{grid-column:5/12}

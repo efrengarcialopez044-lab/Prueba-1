@@ -21,7 +21,7 @@ window.CONTENIDO = {
     pineira: "",
     agosto: "fotos/risas.webp",
     noviembre: "",
-    navidad: ""      // ← el reencuentro: "fotos/reencuentro.jpg"
+    navidad: "fotos/reencuentro.webp"
   },
 
   // Música opcional. Mete el archivo en /musica. Nunca suena sola.
