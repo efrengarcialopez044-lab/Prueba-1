@@ -7,7 +7,7 @@ window.CONTENIDO = {
 
   // true  → se ven los huecos vacíos, con el nombre de lo que falta.
   // false → los huecos vacíos desaparecen. PONLO EN false ANTES DE ENVIÁRSELA.
-  modoEdicion: true,
+  modoEdicion: false,
 
   // Nombres que se leen en el mapa del vuelo
   lugares: {
@@ -57,12 +57,6 @@ window.CONTENIDO = {
     ]},
     { recuerdos: [
       { archivo: "videos/otra-noche.mp4", previa: "videos/otra-noche-mini.mp4", tipo: "video", pie: "", fecha: "", alt: "Vídeo de los dos otra noche, con el pelo suelto" }
-    ]},
-    // ↓ El reencuentro: pon aquí las fotos nuevas
-    { recuerdos: [
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "El reencuentro" },
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Otra del reencuentro" },
-      { archivo: "", tipo: "foto", pie: "", fecha: "", alt: "", hueco: "Y otra" }
     ]}
   ]
 };

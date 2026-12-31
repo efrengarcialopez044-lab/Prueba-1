@@ -25,8 +25,9 @@ La web pide a los buscadores que no la indexen, pero cualquiera con el enlace pu
 - `css/base.css`: colores, tipografía y elementos comunes. `css/capitulos.css`: cada capítulo
 - `js/recorrido.js`: entrada, kilómetros, índice y música
 - `js/historia.js`: hilos de la historia, boli del 3 de agosto y guirnalda. `js/vuelo.js`: vuelo Barajas–Monforte. `js/album.js`: álbum y visor
-- `js/cartas.js`: sobres. `js/cosas.js`: aspersor, llamada, mudanza y la sudadera de la despedida
+- `js/cartas.js`: sobres. `js/cosas.js`: aspersor, llamada, mudanza, perro y la sudadera de la despedida
 
 Tipografías con licencia SIL OFL: Sorts Mill Goudy y Nothing You Could Do.
 
 El mapa usa datos Copernicus Sentinel-2 y Terrain Tiles; el avión es «Learjet 75» de vikramadityavoleti (Sketchfab, CC BY 4.0). Los créditos están en el índice de la web y deben mantenerse.
+El perro es «Sam, German Sheperd Dog» de Martina Rathgens (Flickr, CC BY 2.0), recortado y modificado; el ladrido, «Blaffende hond2» de zeshoog (Freesound, a través de ESC-10, CC BY 3.0).

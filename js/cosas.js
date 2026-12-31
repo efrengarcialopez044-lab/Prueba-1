@@ -157,6 +157,30 @@
     $('caja').setAttribute('aria-expanded', String($('caja').getAttribute('aria-expanded') !== 'true'));
   });
 
+  /* ── El perro: tres ladridos, con la boca al compás del sonido ── */
+  const perro = $('perro');
+  const bicho = perro.querySelector('.perro__bicho');
+  const ladrido = new Audio();
+  ladrido.preload = 'none';
+  ladrido.src = 'recursos/ladrido.mp3';
+  const LADRIDOS = [25, 265, 550]; // ms en los que empieza cada uno
+  let ladrando = false;
+  async function ladra() {
+    if (ladrando) return;
+    ladrando = true;
+    ladrido.currentTime = 0;
+    await ladrido.play().catch(() => {});
+    if (!calma) for (const ms of LADRIDOS) {
+      bicho.animate(
+        [{ transform: 'none' }, { transform: 'translateY(-3.500%) scale(1.045) rotate(-1.500deg)', offset: 0.3 }, { transform: 'none' }],
+        { duration: 230, delay: ms, easing: 'ease-out' });
+    }
+    for (const ms of LADRIDOS) [[0, 1], [35, 2], [130, 1], [175, 0]].forEach(([mas, boca]) => setTimeout(() => { bicho.dataset.boca = boca; }, ms + mas));
+    setTimeout(() => { ladrando = false; }, 950);
+  }
+  perro.addEventListener('click', ladra);
+  new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ladrido.preload = 'auto'; ojo.disconnect(); } }).observe(perro);
+
   /* ── Lo soy ── */
   let veces = 1;
   $('mejor').addEventListener('click', () => {
