@@ -34,7 +34,7 @@ window.CONTENIDO = {
   // Sin archivo, el disco no aparece.
   cancion: {
     archivo: "",   // "musica/dale.mp3"
-    titulo: "",    // "Título, de quien sea"
+    titulo: "DAALE, de mvrk (RAI Extended)",
     desde: 0       // segundo en el que empieza vuestra parte
   },
 
