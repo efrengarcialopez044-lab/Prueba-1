@@ -33,9 +33,9 @@ window.CONTENIDO = {
   // Vuestra canción: un disco al final de la web. Suena solo al tocarlo.
   // Con archivo suena sin internet. Sin archivo, usa el reproductor oficial de SoundCloud.
   cancion: {
-    archivo: "",   // "musica/dale.mp3"
+    archivo: "musica/dale.m4a", // ya cortada: empieza en el «daaale»
     soundcloud: "https://soundcloud.com/rai-beatz-904811834/mvrk-daale-rai-extended-111",
-    titulo: "DAALE, de mvrk (RAI Extended)",
+    titulo: "DAALE, de mvrk",
     desde: 0       // segundo en el que empieza vuestra parte
   },
 
