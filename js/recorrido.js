@@ -117,30 +117,71 @@
     });
   }
 
-  /* ── Nuestra canción: el disco del final ── */
+  /* ── Nuestra canción: el disco del final, con el reproductor oficial de SoundCloud ── */
   const { cancion } = CONTENIDO;
-  if (cancion.archivo) {
-    const tema = new Audio();
+  if (cancion.soundcloud) {
     const disco = $('disco');
-    tema.preload = 'none';
-    tema.src = cancion.archivo;
+    const accion = $('cancion-accion');
+    const inicio = cancion.desde * 1000;
+    let tema = null;
+    let suena = false;
+    let colocada = false;
+    let quiere = false; // la ha tocado antes de que cargue
+    let aviso;
     $('cancion').hidden = false;
     if (cancion.titulo) { $('cancion-titulo').textContent = cancion.titulo; $('cancion-titulo').hidden = false; }
-    const alPrincipio = () => { tema.currentTime = cancion.desde; };
-    tema.addEventListener('loadedmetadata', alPrincipio, { once: true });
-    disco.addEventListener('click', () => {
-      if (tema.paused) { $('audio').pause(); tema.play().catch(() => {}); } else tema.pause();
-    });
-    const gira = () => {
-      disco.setAttribute('aria-pressed', String(!tema.paused));
-      $('cancion-accion').textContent = tema.paused ? 'Toca el disco' : 'Tócalo para pararla';
+
+    const pinta = (si) => {
+      suena = si;
+      disco.setAttribute('aria-pressed', String(si));
+      accion.textContent = si ? 'Tócalo para pararla' : 'Toca el disco';
     };
-    tema.addEventListener('play', gira);
-    tema.addEventListener('pause', gira);
-    tema.addEventListener('ended', alPrincipio);
-    tema.addEventListener('error', () => { $('cancion').hidden = true; });
-    document.addEventListener('play', (e) => { if (!e.target.muted) tema.pause(); }, true);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) tema.pause(); });
+    const pon = () => {
+      $('audio').pause();
+      if (!colocada && inicio) tema.setVolume(0); // que no se oiga el principio antes del salto
+      tema.play();
+      // Algunos móviles no dejan arrancarla desde fuera del reproductor
+      clearTimeout(aviso);
+      aviso = setTimeout(() => { if (!suena) { tema.setVolume(100); accion.textContent = 'Dale al play aquí abajo'; } }, 5000);
+    };
+    const sinConexion = () => { quiere = false; accion.textContent = 'Necesita internet para sonar'; };
+
+    const carga = () => {
+      const api = document.createElement('script');
+      api.src = 'https://w.soundcloud.com/player/api.js';
+      api.onerror = () => { api.remove(); if (quiere) sinConexion(); };
+      api.onload = () => {
+        const marco = document.createElement('iframe');
+        marco.title = 'Reproductor de SoundCloud';
+        marco.allow = 'autoplay; encrypted-media';
+        marco.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(cancion.soundcloud)}&color=%23dfa03a&inverse=true&auto_play=false&show_user=true`;
+        $('cancion-fuente').replaceChildren(marco);
+        const w = SC.Widget(marco);
+        const { READY, PLAY, PAUSE, FINISH, ERROR, PLAY_PROGRESS } = SC.Widget.Events;
+        w.bind(READY, () => { tema = w; if (quiere) pon(); });
+        w.bind(PLAY, () => { clearTimeout(aviso); pinta(true); });
+        w.bind(PAUSE, () => pinta(false));
+        w.bind(FINISH, () => { pinta(false); colocada = false; });
+        w.bind(ERROR, sinConexion);
+        w.bind(PLAY_PROGRESS, ({ currentPosition }) => {
+          if (colocada) return;
+          if (!inicio || currentPosition >= inicio) { colocada = true; w.setVolume(100); } else w.seekTo(inicio);
+        });
+      };
+      document.head.append(api);
+    };
+    new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); carga(); } }, { rootMargin: '150% 0px' }).observe($('cancion'));
+
+    disco.addEventListener('click', () => {
+      if (suena) { tema.pause(); return; }
+      if (tema) { pon(); return; }
+      quiere = true;
+      if (navigator.onLine === false) { sinConexion(); return; }
+      accion.textContent = 'Poniendo el disco…';
+      if (!document.querySelector('script[src*="soundcloud"]')) carga();
+    });
+    document.addEventListener('play', (e) => { if (!e.target.muted && suena) tema.pause(); }, true);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && suena) tema.pause(); });
   }
   pide();
 })();
