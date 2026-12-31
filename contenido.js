@@ -30,9 +30,10 @@ window.CONTENIDO = {
     titulo: ""     // "Título, de quien sea"
   },
 
-  // Vuestra canción: un disco al final de la web. Suena solo al tocarlo, con el reproductor
-  // oficial de SoundCloud (necesita internet). Sin enlace, el disco no aparece.
+  // Vuestra canción: un disco al final de la web. Suena solo al tocarlo.
+  // Con archivo suena sin internet. Sin archivo, usa el reproductor oficial de SoundCloud.
   cancion: {
+    archivo: "",   // "musica/dale.mp3"
     soundcloud: "https://soundcloud.com/rai-beatz-904811834/mvrk-daale-rai-extended-111",
     titulo: "DAALE, de mvrk (RAI Extended)",
     desde: 0       // segundo en el que empieza vuestra parte

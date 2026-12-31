@@ -117,9 +117,9 @@
     });
   }
 
-  /* ── Nuestra canción: el disco del final, con el reproductor oficial de SoundCloud ── */
+  /* ── Nuestra canción: el disco del final. Con archivo propio o, si no lo hay, con SoundCloud ── */
   const { cancion } = CONTENIDO;
-  if (cancion.soundcloud) {
+  if (cancion.archivo || cancion.soundcloud) {
     const disco = $('disco');
     const accion = $('cancion-accion');
     const inicio = cancion.desde * 1000;
@@ -136,13 +136,25 @@
       disco.setAttribute('aria-pressed', String(si));
       accion.textContent = si ? 'Tócalo para pararla' : 'Toca el disco';
     };
+    const conArchivo = () => {
+      const pista = new Audio();
+      const alPrincipio = () => { pista.currentTime = cancion.desde; };
+      pista.preload = 'metadata';
+      pista.src = cancion.archivo;
+      pista.addEventListener('loadedmetadata', alPrincipio, { once: true });
+      pista.addEventListener('play', () => { clearTimeout(aviso); pinta(true); });
+      pista.addEventListener('pause', () => pinta(false));
+      pista.addEventListener('ended', alPrincipio);
+      pista.addEventListener('error', () => { tema = null; if (cancion.soundcloud) vigila(); else $('cancion').hidden = true; });
+      tema = { play: () => pista.play().catch(() => {}), pause: () => pista.pause(), setVolume: () => {} };
+    };
     const pon = () => {
       $('audio').pause();
       if (!colocada && inicio) tema.setVolume(0); // que no se oiga el principio antes del salto
       tema.play();
       // Algunos móviles no dejan arrancarla desde fuera del reproductor
       clearTimeout(aviso);
-      aviso = setTimeout(() => { if (!suena) { tema.setVolume(100); accion.textContent = 'Dale al play aquí abajo'; } }, 5000);
+      aviso = setTimeout(() => { if (!suena && !cancion.archivo) { tema.setVolume(100); accion.textContent = 'Dale al play aquí abajo'; } }, 5000);
     };
     const sinConexion = () => { quiere = false; accion.textContent = 'Necesita internet para sonar'; };
 
@@ -170,7 +182,8 @@
       };
       document.head.append(api);
     };
-    new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); carga(); } }, { rootMargin: '150% 0px' }).observe($('cancion'));
+    const vigila = () => new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); carga(); } }, { rootMargin: '150% 0px' }).observe($('cancion'));
+    if (cancion.archivo) conArchivo(); else vigila();
 
     disco.addEventListener('click', () => {
       if (suena) { tema.pause(); return; }
