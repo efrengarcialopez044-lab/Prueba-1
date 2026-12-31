@@ -53,6 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .velado::after{background:radial-gradient(28% 90% at 96% 80%,#ffe9bd 0,#e0a13c 30%,transparent 70%);opacity:.55;animation:vela 11s ease-in-out infinite alternate}
 .velado{transition:opacity .8s ease}
 body:not(.portada) .inicio .velado,body:not([data-tono=noche]) .velado{opacity:0}
+body:not(.portada) .inicio .velado::after,body:not([data-tono=noche]) .velado::after{animation-play-state:paused}
 @keyframes vela{to{transform:translate3d(5%,-9%,0);opacity:.25}}
 .fogonazo{position:fixed;inset:0 0 0 -70%;mask-image:linear-gradient(90deg,transparent,#000 41%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 41%);z-index:40;pointer-events:none;opacity:0;background:radial-gradient(120% 120% at 100% 40%,#fff3d6 0,#f1bf69 35%,#c8742a 75%,#5d2b10 100%)}
 

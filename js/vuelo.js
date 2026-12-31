@@ -147,18 +147,22 @@ void main(){
     const grande = innerWidth >= 900 && max >= 4900;
     carga('nubes', 1, 'recursos/nubes.webp', true);
     carga('silueta', 2, 'recursos/jet-sombra.webp');
-    carga('mapa', 0, grande ? 'recursos/mapa-4k.webp' : 'recursos/mapa.webp');
+    if (grande) carga('mapa', 0, 'recursos/mapa-4k.avif', false, 'recursos/mapa-4k.webp');
+    else carga('mapa', 0, 'recursos/mapa.avif', false, 'recursos/mapa.webp');
   }
 
-  function carga(nombre, unidad, src, repite) {
+  async function carga(nombre, unidad, src, repite, reserva) {
     const t = texturas[nombre] = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + unidad);
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     gl.uniform1i(U[nombre], unidad);
-    const img = new Image();
-    img.src = src;
-    img.decode().then(() => {
+    const trae = async (ruta) => { const i = new Image(); i.src = ruta; await i.decode(); return i; };
+    try {
+      // AVIF pesa menos; los móviles antiguos que no lo entienden usan el WebP
+      const foto = await trae(src).catch((e) => { if (reserva) return trae(reserva); throw e; });
+      // Descomprimir aparte evita un tirón al llegar al capítulo
+      const img = await createImageBitmap(foto, { premultiplyAlpha: 'none' }).catch(() => foto);
       gl.activeTexture(gl.TEXTURE0 + unidad);
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -170,19 +174,24 @@ void main(){
       const an = gl.getExtension('EXT_texture_filter_anisotropic');
       if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       if (nombre === 'mapa') { listo = performance.now(); if (calma) pinta(listo + 2000); }
-    }).catch(() => {});
+      if (img.close) img.close();
+    } catch { /* sin esta imagen el vuelo sigue funcionando */ }
   }
 
+  /* Si el móvil no llega a unos 45 fotogramas por segundo, baja la resolución del mapa */
+  let nitidez = 1;
+  const rotulos = {};
   function mide() {
     w = lienzo.clientWidth;
     h = lienzo.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = Math.max(0.75, Math.min(devicePixelRatio, 2) * nitidez);
+    for (const id of ['lugar-a', 'lugar-b']) rotulos[id] = [$(id).offsetWidth, $(id).offsetHeight];
     lienzo.width = Math.round(w * dpr);
     lienzo.height = Math.round(h * dpr);
   }
 
   /* ── Un fotograma ── */
-  let visible = false;
+  let visible = false, previo = 0, suma = 0, cuenta = 0, ultimoY = -1, movido = 0, par = false;
   function pinta(ahora) {
     const caja = seccion.getBoundingClientRect();
     const p = calma ? 1 : Math.max(0, Math.min(1, -caja.top / (caja.height - innerHeight)));
@@ -224,10 +233,10 @@ void main(){
       const el = $(id);
       // Al llegar, el rótulo de Monforte se aparta para no pisar el jet
       const sale = id === 'lugar-a' ? 40 : 40 + h * 0.2 * (1 - c.aleja) + 34 * c.aleja;
-      const ancho = el.offsetWidth;
+      const [ancho, alto] = rotulos[id];
       const izq = Math.max(0, x + ancho - (w - 14));
       el.style.opacity = ver;
-      el.style.transform = `translate(${x - izq}px,${y - sale - el.offsetHeight + 4}px)`;
+      el.style.transform = `translate(${x - izq}px,${y - sale - alto + 4}px)`;
       el.style.setProperty('--ancla', `${izq}px`);
       el.style.setProperty('--palo', `${sale - 12}px`);
     }
@@ -238,8 +247,20 @@ void main(){
   }
   function bucle(t) {
     if (!visible) return;
-    pinta(t);
     requestAnimationFrame(bucle);
+    if (document.querySelector('dialog[open]')) { previo = 0; return; }
+    if (previo && listo && t - listo > 1500) {
+      suma += Math.min(100, t - previo);
+      if (++cuenta === 24) {
+        if (suma / cuenta > 22 && nitidez > 0.45) { nitidez *= 0.8; mide(); }
+        suma = cuenta = 0;
+      }
+    }
+    previo = t;
+    // Quieta la página, basta con la mitad de fotogramas para nubes y vaivén
+    if (scrollY === ultimoY && t - movido > 600 && (par = !par)) return;
+    if (scrollY !== ultimoY) { ultimoY = scrollY; movido = t; }
+    pinta(t);
   }
 
   mide();
@@ -254,6 +275,6 @@ void main(){
   }, { rootMargin: '250% 0px' }).observe(seccion);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !calma) { mide(); requestAnimationFrame(bucle); }
+    if (visible && !calma) { previo = 0; mide(); requestAnimationFrame(bucle); }
   }).observe(seccion);
 })();
