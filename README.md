@@ -24,7 +24,7 @@ La web pide a los buscadores que no la indexen, pero cualquiera con el enlace pu
 - `index.html`: textos y cartas
 - `css/base.css`: colores, tipografía y elementos comunes. `css/capitulos.css`: cada capítulo
 - `js/recorrido.js`: entrada, kilómetros, índice y música
-- `js/historia.js`: hilos de la historia, boli del 3 de agosto y guirnalda. `js/vuelo.js`: vuelo Barajas–Monforte. `js/album.js`: álbum y visor
+- `js/historia.js`: hilos de la historia, boli del 3 de agosto y guirnalda. `js/vuelo.js`: vuelo Monforte–Barajas. `js/album.js`: álbum y visor
 - `js/cartas.js`: sobres. `js/cosas.js`: aspersor, llamada, mudanza, perro y la sudadera de la despedida
 
 Tipografías con licencia SIL OFL: Sorts Mill Goudy y Nothing You Could Do.

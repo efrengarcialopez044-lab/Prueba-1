@@ -1,4 +1,4 @@
-/* El vuelo Barajas–Monforte: satélite y relieve reales en WebGL, y un jet encima */
+/* El vuelo Monforte–Barajas: satélite y relieve reales en WebGL, y un jet encima */
 (() => {
   const { $, calma } = WEB;
   const seccion = $('kilometros');
@@ -7,12 +7,12 @@
 
   /* Todo en km desde el centro del mapa (este, norte). El mapa cubre 490 x 385 */
   const MAPA = [490, 385];
-  const A = [163.86, -114.85];   // Barajas
-  const B = [-165.24, 112.83];   // Monforte
+  const A = [-165.24, 112.83];   // Monforte
+  const B = [163.86, -114.85];   // Barajas
   const [dx, dy] = [B[0] - A[0], B[1] - A[1]];
   const tramo = Math.hypot(dx, dy);
   const nx = [-dy / tramo, dx / tramo];
-  const COMBA = -26;             // curvatura de la ruta
+  const COMBA = 26;              // curvatura de la ruta
   const ruta = (u) => [A[0] + dx * u + nx[0] * COMBA * 4 * u * (1 - u), A[1] + dy * u + nx[1] * COMBA * 4 * u * (1 - u)];
   const VISION = Math.tan((38 * Math.PI) / 360);
 
@@ -32,7 +32,7 @@
     const [x, y] = ruta(u);
     const cerca = mezcla(ancho ? 62 : 70, ancho ? 108 : 118, sube);
     // Al final, la distancia justa para que quepa la ruta entera, a lo ancho y a lo alto
-    const lejos = Math.max(Math.abs(dx) / 0.68 / (2 * VISION * (w / h)), dy / 0.43 / (2 * VISION));
+    const lejos = Math.max(Math.abs(dx) / 0.68 / (2 * VISION * (w / h)), Math.abs(dy) / 0.43 / (2 * VISION));
     return {
       u, aleja,
       foco: [mezcla(x, (A[0] + B[0]) / 2, aleja), mezcla(y, (A[1] + B[1]) / 2, aleja)],
@@ -226,13 +226,14 @@ void main(){
     const escala = mezcla(1, w >= 900 ? 0.3 : 0.32, c.aleja) * mezcla(0.82, 1, vuela);
     const aire = calma ? 0 : Math.sin(ahora / 1700) * 5 * vuela;
     const alabeo = calma ? 0 : Math.sin(ahora / 2300) * 1.1 * vuela;
-    jet.style.transform = `translate(${jx}px,${jy - h * 0.085 * vuela + aire}px) translate(-50%,-50%) rotate(${alabeo}deg) scale(${escala})`;
+    jet.style.transform = `translate(${jx}px,${jy - h * 0.085 * vuela + aire}px) translate(-50%,-50%) rotate(${55 + alabeo}deg) scale(${-escala},${escala})`; // la foto mira al noroeste: se voltea y se gira hacia el sureste;
 
-    for (const [id, punto, ver] of [['lugar-a', A, Math.max(suave(0.11, 0.15, p) * (1 - suave(0.2, 0.26, p)), c.aleja)], ['lugar-b', B, Math.max(suave(0.56, 0.68, p) * (1 - c.aleja), c.aleja)]]) {
+    for (const [id, punto, ver] of [['lugar-a', A, Math.max(suave(w >= 900 ? 0.17 : 0.12, w >= 900 ? 0.21 : 0.16, p) * (1 - suave(0.24, 0.3, p)), c.aleja)], ['lugar-b', B, Math.max(suave(0.66, 0.72, p) * (1 - c.aleja), c.aleja)]]) {
       const [x, y] = proyecta(punto, c);
       const el = $(id);
-      // Al llegar, el rótulo de Monforte se aparta para no pisar el jet
-      const sale = id === 'lugar-a' ? 40 : 40 + h * 0.2 * (1 - c.aleja) + 34 * c.aleja;
+      // En pleno vuelo los rótulos se levantan para que el jet no los tape
+      const sube = id === 'lugar-a' ? (w >= 900 ? 0 : 0.15) : (w >= 900 ? 0.31 : 0.2);
+      const sale = 40 + h * sube * (1 - c.aleja) + (id === 'lugar-b' ? 34 * c.aleja : 0);
       const [ancho, alto] = rotulos[id];
       const izq = Math.max(0, x + ancho - (w - 14));
       el.style.opacity = ver;

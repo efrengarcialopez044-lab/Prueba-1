@@ -11,8 +11,8 @@ window.CONTENIDO = {
 
   // Nombres que se leen en el mapa del vuelo
   lugares: {
-    salida: "Madrid-Barajas",
-    llegada: "Monforte"
+    salida: "Monforte",
+    llegada: "Madrid-Barajas"
   },
 
   // Una foto junto a cada momento de la historia. Vacía = sin foto

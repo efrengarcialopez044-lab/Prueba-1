@@ -102,14 +102,14 @@
   </section>
 
   <!-- ───────────── 500 km: el vuelo ───────────── -->
-  <section id="kilometros" class="vuelo" data-tono="noche" data-capitulo="Barajas a Monforte" tabindex="-1">
+  <section id="kilometros" class="vuelo" data-tono="noche" data-capitulo="Monforte a Barajas" tabindex="-1">
     <div class="vuelo__escena">
       <canvas id="tierra" aria-hidden="true"></canvas>
       <p class="lugar" id="lugar-a"></p>
       <p class="lugar" id="lugar-b"></p>
       <img class="jet" id="jet" alt="" loading="lazy" decoding="async" src="recursos/jet.webp" srcset="recursos/jet.webp 1400w, recursos/jet-4k.webp 3840w" sizes="(min-width:900px) 40vw, 78vw">
       <div class="vuelo__salida" id="salida">
-        <h2>De Barajas a Monforte</h2>
+        <h2>De Monforte a Barajas</h2>
         <p>Monforte no tiene aeropuerto. Este vuelo lo he puesto yo.</p>
       </div>
       <p class="vuelo__frase" id="frase">500 kilómetros que nunca han conseguido hacer que te sienta lejos</p>
@@ -117,23 +117,13 @@
   </section>
 
   <!-- ───────────── La carta ───────────── -->
-  <section id="carta" class="cartas" data-tono="madera" data-capitulo="Las cartas" tabindex="-1">
+  <section id="carta" class="cartas" data-tono="madera" data-capitulo="La carta" tabindex="-1">
     <div class="carta">
       <div class="carta__intro">
-        <h2>La que nunca llegó</h2>
-        <p>Te la mandé a Barajas.</p>
-      </div>
-      <button type="button" class="sobre" data-abre="carta-barajas" aria-label="Abrir la carta que nunca llegó">
-        <span class="sobre__papel"></span><span class="sobre__frente"><b>Niña fresa<br>Barajas, Madrid</b></span><span class="sobre__solapa"></span>
-      </button>
-      <p class="carta__accion" aria-hidden="true">Toca el sobre para abrirla</p>
-    </div>
-    <div class="carta">
-      <div class="carta__intro">
-        <h2>La segunda</h2>
+        <h2>Una carta</h2>
         <p>Porque la historia no acabó.</p>
       </div>
-      <button type="button" class="sobre sobre--usado" data-abre="carta-diciembre" aria-label="Abrir la segunda carta">
+      <button type="button" class="sobre sobre--usado" data-abre="carta-diciembre" aria-label="Abrir la carta">
         <span class="sobre__papel"></span><span class="sobre__frente"><b>Para ti</b></span><span class="sobre__solapa"></span>
       </button>
       <p class="carta__accion" aria-hidden="true">Toca el sobre para abrirla</p>
@@ -213,7 +203,7 @@
     <div class="velado velado--final" aria-hidden="true"></div>
     <p class="final__arranque">Y pensar que todo empezó en agosto...</p>
     <div class="final__texto">
-      <p>Ahora te vas a Madrid y no quería despedirme con un adiós y ya está. Así que he juntado aquí lo nuestro: las cartas, las fotos y las bromas. Para que lo abras cuando te apetezca.</p>
+      <p>Ahora te vas a Madrid y no quería despedirme con un adiós y ya está. Así que he juntado aquí lo nuestro: la carta, las fotos y las bromas. Para que lo abras cuando te apetezca.</p>
       <p>No ha sido una historia perfecta, ya lo sabemos los dos. Lo hemos dejado, hemos vuelto y, aun así, aquí estamos.</p>
       <p>Gracias por aguantarme, que sé que tiene mérito. Aunque también te digo que te ha tocado al mejor.</p>
       <p>Y ahora vuelven los 500 kilómetros. No pasa nada: ya has visto que tengo avión.</p>
@@ -266,25 +256,8 @@
   <button type="button" class="redondo visor__sig" id="visor-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 
-<!-- ───────────── La carta que nunca llegó ───────────── -->
-<dialog class="lectura" id="carta-barajas" aria-label="La carta que nunca llegó">
-  <button type="button" class="cerrar" data-cerrar>Guardar la carta</button>
-  <div class="hoja" tabindex="0">
-    <p>Helou niña fresa,</p>
-    <p>Yo te dije que iba a mandar una carta a Barajas, y aquí está.</p>
-    <p>La verdad no sé muy bien qué decirte, pero bueno, la verdad es que te echo de menos, que tengo ganas de verte pronto y que tengo muchísimas ganas de que llegue ese momento.</p>
-    <p>Conectamos demasiado en el poco tiempo que llevamos hablando, y me arrepiento de no haber empezado a hablar contigo antes, porque eres maravillosa, cora.</p>
-    <p>Cada conversación contigo se me hace corta, y no sé cómo explicarlo bien, pero contigo todo fluye distinto, más fácil, más bonito.</p>
-    <p>Sé que nos separa mucha distancia, pero te quiero a cada kilómetro que nos separa, y como te dije antes, aquí estoy, deseando verte y esperándote como te lo prometí.</p>
-    <p>Mientras tanto, me quedo con las ganas y con la ilusión de que esto que sentimos siga creciendo hasta que por fin podamos vernos, porque octubre está a la vuelta de la esquina.</p>
-    <p>Cómo olvidar el primer día que nos fuimos los dos y te llamó tu madre toda enfadada diciendo que no ibas a salir más… menos mal que no fue así, la verdad hubiese sido una ruina.</p>
-    <p>Un beso,</p>
-    <p class="firma">Efrén.</p>
-  </div>
-</dialog>
-
 <!-- ───────────── Carta de diciembre ───────────── -->
-<dialog class="lectura" id="carta-diciembre" aria-label="La segunda carta">
+<dialog class="lectura" id="carta-diciembre" aria-label="La carta">
   <button type="button" class="cerrar" data-cerrar>Guardar la carta</button>
   <div class="hoja hoja--usada" tabindex="0">
     <p>Tenía razón en diciembre. Estoy escribiendo esto para ti porque la historia no acabó. A día de hoy puedo seguir disfrutando de todo lo que hemos construido. Nos hemos distanciado, hemos estado sin contacto, pero pensándonos. Al fin y al cabo, desde principios de agosto hemos sido tú y yo, y yo no quiero que eso cambie porque para mí eres especial.</p>
