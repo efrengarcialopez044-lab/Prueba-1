@@ -2,6 +2,13 @@
 (() => {
   const { $, calma, espera } = WEB;
   const azar = (a, b) => a + Math.random() * (b - a);
+  const vibra = (p) => { if (!calma) navigator.vibrate?.(p); }; // solo Android
+  // Un gesto pequeño, una vez, para que se note que se puede tocar
+  const asoma = (nodo, gesto) => new IntersectionObserver(([e], ojo) => {
+    if (!e.isIntersecting) return;
+    ojo.disconnect();
+    if (!calma) setTimeout(gesto, 700);
+  }, { threshold: 0.8 }).observe(nodo);
 
   /* ── Aspersor: riega mientras se ve y salpica la pantalla ── */
   const lienzo = $('agua');
@@ -34,7 +41,7 @@
         const v = azar(420, 860);
         chorro.push({ x: r.left + r.width / 2, y: r.top + r.height * BOQUILLA, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, r: azar(1, 2.6) });
       }
-      if (t < salpica && gotas.length < 110) for (let i = 0; i < 2; i++) {
+      if (t < salpica && gotas.length < 80) for (let i = 0; i < 2; i++) {
         gotas.push({ x: azar(0, innerWidth), y: azar(-20, innerHeight * 0.95), r: azar(3, 11), v: 0, espera: azar(0.3, 3), vida: azar(3, 5.5) });
       }
     }
@@ -49,6 +56,7 @@
     chorro = chorro.filter((p) => p.y < innerHeight + 30);
 
     for (const g of gotas) {
+      if (!riega) g.vida = Math.min(g.vida, 0.9); // al dejar atrás el aspersor se seca, para poder leer
       g.vida -= dt; g.espera -= dt;
       if (g.espera < 0 && g.r > 5) { g.v = Math.min(g.v + 260 * dt, 330); g.y += g.v * dt; g.x += Math.sin(g.y / 23) * 0.35; }
       const alfa = Math.min(1, g.vida / 0.8);
@@ -76,7 +84,7 @@
   /* ── La llamada ── */
   const movil = $('movil');
   new IntersectionObserver(([e], ojo) => {
-    if (e.isIntersecting) { movil.classList.add('suena'); ojo.disconnect(); }
+    if (e.isIntersecting) { movil.classList.add('suena'); vibra([350, 180, 350]); ojo.disconnect(); }
   }, { threshold: 0.6 }).observe(movil);
   $('llamada-botones').addEventListener('click', async (e) => {
     const que = e.target.dataset.llamada;
@@ -157,6 +165,12 @@
     $('caja').setAttribute('aria-expanded', String($('caja').getAttribute('aria-expanded') !== 'true'));
   });
 
+  asoma($('caja'), () => {
+    if ($('caja').getAttribute('aria-expanded') === 'true') return;
+    for (const t of $('caja').querySelectorAll('.caja__tapa')) t.animate(
+      [{ transform: 'none' }, { transform: 'rotateX(38deg)', offset: 0.45 }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out' });
+  });
+
   /* ── El perro: tres ladridos, con la boca al compás del sonido ── */
   const perro = $('perro');
   const bicho = perro.querySelector('.perro__bicho');
@@ -170,6 +184,7 @@
     ladrando = true;
     ladrido.currentTime = 0;
     await ladrido.play().catch(() => {});
+    vibra([90, 150, 90, 195, 130]);
     if (!calma) for (const ms of LADRIDOS) {
       bicho.animate(
         [{ transform: 'none' }, { transform: 'translateY(-3.500%) scale(1.045) rotate(-1.500deg)', offset: 0.3 }, { transform: 'none' }],
@@ -179,6 +194,9 @@
     setTimeout(() => { ladrando = false; }, 950);
   }
   perro.addEventListener('click', ladra);
+  asoma(perro, () => {
+    if (!ladrando) bicho.animate([{ transform: 'none' }, { transform: 'rotate(4deg)', offset: 0.3 }, { transform: 'rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+  });
   new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ladrido.preload = 'auto'; ojo.disconnect(); } }).observe(perro);
 
   /* ── Lo soy ── */
